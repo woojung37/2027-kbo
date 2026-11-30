@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-30",
+  "lastUpdated": "2026-12-01",
   "teams": {
     "kt": {
       "season2026": "2026 정규시즌 1위 (90승 5무 49패) · 한국시리즈 삼성에 1승 4패 준우승",
@@ -1435,6 +1435,18 @@
           "source": "SPOTV NEWS",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020665",
           "impact": 2
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "이와시타 다이키",
+          "pos": "투수",
+          "detail": "아시아쿼터 신규 총액 15만 달러. 30세 우완, NPB 통산 25승(치바 롯데), 2026 일본 독립리그 이시카와 MVP. 내년 1월 캠프 합류",
+          "status": "확정",
+          "date": "2026-11-29",
+          "source": "스포티비뉴스",
+          "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022423",
+          "impact": 1
         }
       ],
       "roster": {
@@ -1443,7 +1455,8 @@
           "라이언 리차드슨 (투수) · 신규 100만 달러",
           "기예르모 에레디아 (외야·타자)",
           "다케다 쇼타 (아시아쿼터 투수)",
-          "토마스 해치 (투수) · 2026.6 영입(총 59만 달러), 2027 거취 확인 중"
+          "토마스 해치 (투수) · 2026.6 영입(총 59만 달러), 2027 거취 확인 중",
+          "이와시타 다이키 (아시아쿼터 투수) · 신규 15만 달러, 다케다 쇼타 거취 확인 중"
         ],
         "fa": [
           "최지훈 (첫 FA 자격)",
@@ -1485,7 +1498,7 @@
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020665"
         }
       ],
-      "updatedAt": "2026-11-25",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 마지막 홈경기 선발 라인업 기준 (머니투데이 10/9)",
