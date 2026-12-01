@@ -152,6 +152,15 @@
           "date": "2026-11-18",
           "source": "엑스포츠뉴스 김근한",
           "url": "https://www.xportsnews.com/article/2220498"
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "루이스 소프 (호주 좌완, 31)",
+          "text": "아시아쿼터 계약 거의 마무리 단계(KT 단장 발언), 행정 절차·메디컬 남음, 공식 발표 전",
+          "date": "2026-11-27",
+          "source": "스포티비뉴스",
+          "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022272"
         }
       ],
       "updatedAt": "2026-12-01",
@@ -2222,6 +2231,18 @@
           "impact": 2,
           "status": "확정",
           "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "stay",
+          "name": "토다 나츠키",
+          "pos": "투수",
+          "detail": "아시아쿼터 재계약 총액 21만 달러(2026 13만 달러). 2026 29경기 8승 11패 ERA 5.03",
+          "status": "확정",
+          "date": "2026-12-01",
+          "source": "파이낸셜뉴스",
+          "url": "https://www.fnnews.com/news/202612011044009383",
+          "impact": 1
         }
       ],
       "roster": {
@@ -2243,6 +2264,15 @@
           "date": "2026-11-30",
           "source": "엑스포츠뉴스",
           "url": "https://www.xportsnews.com/article/2224245"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "라일리 (투수)",
+          "text": "'라일리 미국행' 제목 보도(서플 오피셜 기사 제목). 본문 미확인, 구단 공식 발표 확인 필요",
+          "date": "2026-12-01",
+          "source": "서플",
+          "url": "https://supple.kr/news/cmx4150y5e0tykwp8stsdcz85"
         }
       ],
       "updatedAt": "2026-12-01",
