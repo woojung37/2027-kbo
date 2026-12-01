@@ -87,14 +87,36 @@
           "source": "엑스포츠뉴스 김근한 (KT 관계자 인용)",
           "url": "https://www.xportsnews.com/article/2220091",
           "impact": 2
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "로건 앨런",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출). 스기모토는 11/16 방출 확정 기록",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "조이현·최동환·문상철 (로건·스기모토 별도)",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
         "foreign": [
           "샘 힐리어드 (외야·타자) · 타점왕",
-          "데이비스 대니엘 (투수) · 7월 사우어 대체",
-          "로건 앨런 (투수) · 보쉴리 부상 대체",
-          "스기모토 코우키 (아시아쿼터 투수) · 홀드 1위"
+          "데이비스 대니엘 (투수) · 7월 사우어 대체"
         ],
         "fa": [
           "김민수",
@@ -123,15 +145,6 @@
           "url": "https://www.xportsnews.com/article/2220091"
         },
         {
-          "cat": "foreign",
-          "dir": "out",
-          "name": "로건 앨런 (투수)",
-          "text": "결별 '확실시' 보도 (구단 공식 언급은 기사에 없음). 힐리어드·데이비스는 유지 방침으로 보도",
-          "date": "2026-11-16",
-          "source": "엑스포츠뉴스 김근한",
-          "url": "https://www.xportsnews.com/article/2220091"
-        },
-        {
           "cat": "fa",
           "dir": "in",
           "name": "박동원 (포수, LG FA)",
@@ -141,7 +154,7 @@
           "url": "https://www.xportsnews.com/article/2220498"
         }
       ],
-      "updatedAt": "2026-11-18",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (재경일보 10/12)",
@@ -274,6 +287,18 @@
           "source": "OSEN (9/22 삼성 드래프트 정리)",
           "url": "https://osen.co.kr/article/G1112879731",
           "impact": 1
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "백정현·양현·홍원표·홍현빈",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
@@ -387,7 +412,7 @@
           "url": "https://www.xportsnews.com/article/2224245"
         }
       ],
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -544,6 +569,18 @@
           "source": "SPOTV NEWS",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020665",
           "impact": 1
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "김대유·김사윤·윤중현·홍건희·고종욱·이창진",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
@@ -601,7 +638,7 @@
           "url": "https://www.xportsnews.com/article/2224251"
         }
       ],
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -826,12 +863,35 @@
           "source": "뉴스핌",
           "url": "https://www.newspim.com/news/view/20261126000411",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "카를로스 카라스코",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출). 톨허스트는 보류",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "김주온·장시환·김민수·김준태·김정율 (카라스코·함덕주 별도)",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
         "foreign": [
           "앤더스 톨허스트 (투수)",
-          "카를로스 카라스코 (투수) · 치리노스 대체, 시즌 중 합류",
           "오스틴 딘 (1루수·타자)",
           "라클란 웰스 (아시아쿼터 투수)",
           "트리스탄 벡 (투수) · 2027 신규 계약",
@@ -857,7 +917,7 @@
           "url": "https://spotvnews.co.kr/news/articleView.html?idxno=1020938"
         }
       ],
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -1075,14 +1135,59 @@
           "source": "스타뉴스",
           "url": "https://www.starnewskorea.com/sports/2026/11/25/2026112509561622156",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "웨스 벤자민",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출, 외국인 3명 전원 제외)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 3,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "잭 로그",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 3,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "유니오르 세베리노",
+          "pos": "내야수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 3,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "김명신·김지윤·김민혁 (외국인·손아섭 별도)",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
         "foreign": [
-          "웨스 벤자민 (투수) · 플렉센 대체",
-          "유니오 세베리노 (1루수·타자) · 카메론 대체",
           "타카다 타쿠토 (아시아쿼터 투수) · 재계약 확정",
-          "투수 1명 확인 중",
           "호세 수아레즈 (투수·좌) · 2027 신규 $100만"
         ],
         "fa": [
@@ -1114,7 +1219,7 @@
           "url": "https://www.xportsnews.com/article/2224216"
         }
       ],
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -1447,16 +1552,49 @@
           "source": "스포티비뉴스",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022423",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "다케다 쇼타",
+          "pos": "투수",
+          "detail": "아시아쿼터. 2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "토마스 해치",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "김성현 (타케다·해치·김민식·김태윤·김창평·류효승 별도)",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
         "foreign": [
           "페드로 아빌라 (투수) · 베니지아노 대체, 재계약 확정",
           "라이언 리차드슨 (투수) · 신규 100만 달러",
-          "기예르모 에레디아 (외야·타자)",
-          "다케다 쇼타 (아시아쿼터 투수)",
-          "토마스 해치 (투수) · 2026.6 영입(총 59만 달러), 2027 거취 확인 중",
-          "이와시타 다이키 (아시아쿼터 투수) · 신규 15만 달러, 다케다 쇼타 거취 확인 중"
+          "기예르모 에레디아 (외야·타자)"
         ],
         "fa": [
           "최지훈 (첫 FA 자격)",
@@ -1848,6 +1986,18 @@
           "source": "마이데일리",
           "url": "https://www.mydaily.co.kr/page/view/2026112016161249714",
           "impact": 2
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "김태혁·김민성",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
@@ -1886,7 +2036,7 @@
           "url": "https://www.xportsnews.com/article/2223275"
         }
       ],
-      "updatedAt": "2026-11-27",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (코리아데일리 10/11)",
@@ -2033,14 +2183,36 @@
           "source": "뉴스1",
           "url": "https://www.news1.kr/sports/baseball/6338533",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "커티스 테일러",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "블레인 크림",
+          "pos": "내야수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "roster": {
         "foreign": [
           "라일리 (투수)",
-          "블레인 크림 (타자) · 7월 데이비슨 대체",
-          "도다 나츠키 (아시아쿼터 투수)",
-          "투수 1명 확인 중"
+          "도다 나츠키 (아시아쿼터 투수)"
         ],
         "fa": [
           "권희동"
@@ -2058,7 +2230,7 @@
           "url": "https://www.xportsnews.com/article/2224245"
         }
       ],
-      "updatedAt": "2026-11-30",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026년 9월 29일 두산전 선발 라인업 기준 (스타뉴스)",
@@ -2331,6 +2503,42 @@
           "source": "SPOTV뉴스",
           "url": "https://spotvnews.co.kr/news/articleView.html?idxno=1021191",
           "impact": 3
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "오웬 화이트",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출). 페라자는 보류(재계약 협상 대상)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "브루스 짐머맨",
+          "pos": "투수",
+          "detail": "2027 보류선수 명단 제외(방출)",
+          "source": "머니투데이",
+          "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017255180460",
+          "impact": 2,
+          "status": "확정",
+          "date": "2026-11-30"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "2027 보류선수 명단 제외",
+          "pos": "",
+          "detail": "이재원 (화이트·짐머맨 별도)",
+          "source": "이투데이",
+          "url": "https://www.etoday.co.kr/news/view/2654909",
+          "impact": 1,
+          "status": "확정",
+          "date": "2026-11-30"
         }
       ],
       "rumors": [
@@ -2373,8 +2581,6 @@
       ],
       "roster": {
         "foreign": [
-          "오웬 화이트 (투수)",
-          "브루스 짐머맨 (투수) · 7월 에르난데스 대체",
           "요나단 페라자 (외야·타자)",
           "왕옌청 (아시아쿼터 투수) · 재계약 확정",
           "트로이 왓슨 (투수) · 2027 신규 계약",
@@ -2718,7 +2924,7 @@
         "notes": []
       },
       "rumors": [],
-      "updatedAt": "2026-11-24",
+      "updatedAt": "2026-12-01",
       "outlook": {},
       "depth": {
         "basis": "2026년 6월 12일 한화전 선발 라인업 기준 (마이데일리, 시즌 중반)",
