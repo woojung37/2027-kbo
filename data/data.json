@@ -1588,6 +1588,30 @@
           "impact": 1,
           "status": "확정",
           "date": "2026-11-30"
+        },
+        {
+          "cat": "trade",
+          "dir": "in",
+          "name": "김명신",
+          "pos": "투수",
+          "detail": "두산 방출 후 영입(우완, 1군 8시즌 297경기 15승 45홀드 ERA 4.47). 계약 조건 비공개, 투수진 뎁스 강화",
+          "status": "확정",
+          "date": "2026-12-01",
+          "source": "스타뉴스",
+          "url": "https://www.starnewskorea.com/sports/2026/12/01/2026120110015315625",
+          "impact": 1
+        },
+        {
+          "cat": "trade",
+          "dir": "in",
+          "name": "육성선수 8명",
+          "pos": "",
+          "detail": "이주형(내야, 전 키움)·허지원(외야)·인형진·노태훈·정제헌·김형준·마찬욱·강도현(투수). 퓨처스 뎁스 보강",
+          "status": "확정",
+          "date": "2026-12-01",
+          "source": "스타뉴스",
+          "url": "https://www.starnewskorea.com/sports/2026/12/01/2026120110015315625",
+          "impact": 1
         }
       ],
       "roster": {
@@ -1608,15 +1632,6 @@
         ]
       },
       "rumors": [
-        {
-          "cat": "trade",
-          "dir": "in",
-          "name": "김명신 (투수)",
-          "text": "두산에서 자진 방출된 뒤 2027시즌 SSG 입단 임박, 양측 '긍정적 대화'라는 단독 보도 (제목만 확인, 본문 미확인). 두산 10/19 재계약 불가 명단에 포함",
-          "date": "2026-11-16",
-          "source": "엑스포츠뉴스 김근한 기자 단독",
-          "url": "https://www.xportsnews.com/journalist/11707"
-        },
         {
           "cat": "foreign",
           "dir": "out",
