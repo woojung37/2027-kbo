@@ -351,6 +351,18 @@
           "source": "스포티비뉴스(지바롯데 발표)",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1023655",
           "impact": 3
+        },
+        {
+          "cat": "fa",
+          "dir": "stay",
+          "name": "원태인",
+          "pos": "투수",
+          "detail": "FA 재계약 4년 최대 195억(계약금 100억+연봉 80억[27년 30·28~29년 각 20·30년 10]+옵션 약 15억). KBO 투수 최고액",
+          "status": "확정",
+          "date": "2026-12-06",
+          "source": "뉴스핌/헤럴드경제(삼성 발표)",
+          "url": "https://www.newspim.com/news/view/20261206000023",
+          "impact": 3
         }
       ],
       "roster": {
@@ -381,15 +393,6 @@
           "date": "2026-11-18",
           "source": "엑스포츠뉴스 김근한",
           "url": "https://www.xportsnews.com/article/2220534"
-        },
-        {
-          "cat": "fa",
-          "dir": "out",
-          "name": "원태인 (투수)",
-          "text": "12/5 밤 삼성과 4년 200억원 안팎(데일리안은 \"200억 조금 못 미침\")으로 FA 계약 합의·체결했고 6일 오전 공식 발표 예정이라는 보도(마이데일리·전남일보·데일리안, 출처는 업계·익명). 구단 공식 발표는 아직 확인 못함. 세부 내역 미공개.",
-          "date": "2026-12-06",
-          "source": "마이데일리",
-          "url": "https://mydaily.co.kr/page/view/2026120600132967931"
         }
       ],
       "updatedAt": "2026-12-06",
@@ -2287,17 +2290,7 @@
         ],
         "notes": []
       },
-      "rumors": [
-        {
-          "cat": "fa",
-          "dir": "in",
-          "name": "원태인 (삼성 FA 투수)",
-          "text": "12/5 밤 삼성과 4년 200억원 안팎(데일리안은 \"200억 조금 못 미침\")으로 FA 계약 합의·체결했고 6일 오전 공식 발표 예정이라는 보도(마이데일리·전남일보·데일리안, 출처는 업계·익명). 구단 공식 발표는 아직 확인 못함. 세부 내역 미공개.",
-          "date": "2026-12-06",
-          "source": "마이데일리",
-          "url": "https://mydaily.co.kr/page/view/2026120600132967931"
-        }
-      ],
+      "rumors": [],
       "updatedAt": "2026-12-06",
       "outlook": {},
       "depth": {
@@ -3157,9 +3150,11 @@
         "team": "samsung",
         "pos": "투수",
         "grade": "A",
-        "status": "FA 승인",
+        "status": "잔류",
         "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "url": "https://www.newspim.com/news/view/20261206000023",
+        "newTeam": "삼성",
+        "contract": "4년 최대 195억(계약금 100억)"
       },
       {
         "name": "구자욱",
