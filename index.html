@@ -584,9 +584,9 @@ function rbDefault(d) {
   return o;
 }
 function rbSelect(pool, slotKey, g, idx, val, isP) {
-  const fit = pool.list.filter(p => isP ? p.pos.has("P") : (slotKey === "DH" || g === "bench" ? !p.pos.has("P") : p.pos.has(slotKey)));
+  const fit = pool.list.filter(p => isP ? (p.pos.has("P") || p.pos.size === 0) : (slotKey === "DH" || g === "bench" ? !p.pos.has("P") : p.pos.has(slotKey)));
   const fitN = new Set(fit.map(p => p.name));
-  const rest = pool.list.filter(p => !fitN.has(p.name) && (isP ? true : !p.pos.has("P") || p.pos.size === 0));
+  const rest = pool.list.filter(p => !fitN.has(p.name) && (isP ? false : !p.pos.has("P") || p.pos.size === 0));
   const opt = p => `<option value="${esc(p.name)}" ${p.name === val ? "selected" : ""}>${esc(p.name)}${pool.news.has(p.name) ? " ★" : ""}${p.unv ? " ?" : ""}${p.rookie ? " (신인)" : ""}</option>`;
   const stray = val && !pool.list.some(p => p.name === val) ? `<option value="${esc(val)}" selected>${esc(val)} (이탈/미등록)</option>` : "";
   return `<select data-g="${g}" data-k="${esc(slotKey)}" data-i="${idx}" class="${stray ? "warn" : ""}">
