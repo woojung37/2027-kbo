@@ -276,7 +276,7 @@ function tally(t) {
 function renderNav(route) {
   const nav = document.getElementById("nav");
   const cur = r => route === r ? 'aria-current="page"' : "";
-  const links = [`<a href="#overview" ${cur("overview")}>전체 비교</a>`, `<a href="#fa" ${cur("fa")}>FA 트래커</a>`, `<a href="#timeline" ${cur("timeline")}>타임라인</a>`, `<a href="#roster" ${cur("roster")}>예상 로스터</a>`]
+  const links = [`<a href="#overview" ${cur("overview")}>전체 비교</a>`, `<a href="#fa" ${cur("fa")}>FA 트래커</a>`, `<a href="#timeline" ${cur("timeline")}>타임라인</a>`]
     .concat(TEAMS.map(t => `<a href="#${t.id}" style="--c:${t.c}" ${route === t.id ? 'aria-current="page"' : ""}><span class="dot"></span>${esc(t.name)}</a>`));
   nav.innerHTML = links.join("");
   const active = nav.querySelector('[aria-current="page"]');
@@ -392,7 +392,8 @@ function renderTeam(team) {
   ${renderDepth(d)}
   ${rumorHtml}
   ${rosterHtml}
-  ${outlookHtml}`;
+  ${outlookHtml}
+  ${(state.rbTeam = team.id, renderRoster(team.id))}`;
 }
 
 const TEAM_BY_ID = Object.fromEntries(TEAMS.map(t => [t.id, t]));
@@ -525,7 +526,7 @@ function rbSave(id, v) { try { localStorage.setItem(rbKey(id), JSON.stringify(v)
 function rbPool(d, extra) {
   const its = items(d).filter(it => it.cat !== "coach" && it.cat !== "draft");
   const bad = n => /\d+\s*명/.test(n);
-  const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name));
+  const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name.replace(/\s*\(.*?\)\s*$/, "")));
   const news = new Set(its.filter(it => it.dir === "in").map(it => it.name));
   const map = new Map();
   const add = (n, pos) => { if (!n || bad(n) || outs.has(n)) return; const o = map.get(n) || { name: n, pos: new Set() }; rbPos(pos).forEach(x => o.pos.add(x)); map.set(n, o); };
@@ -564,13 +565,11 @@ function renderRoster(teamId) {
   const cur = cur0;
   const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || []).filter(Boolean));
   const unplaced = pool.list.filter(p => !placed.has(p.name));
-  const sel = `<select id="rb-team" aria-label="구단 선택">${TEAMS.map(t => `<option value="${t.id}" ${t.id === team.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
   const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-pos">${k}</span>${rbSelect(pool, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}</div>`;
   const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${RB_PIT[g].map((p, i) =>
     `<div class="rb-row"><span class="p">${p}</span>${rbSelect(pool, p, g, i, (cur[g] || [])[i] || "", true)}</div>`).join("")}</div>`;
   return `<section class="rb">
-    <div class="section-title"><h2>2027 예상 로스터 짜기</h2><p>내 예상은 이 브라우저에만 저장돼요</p></div>
-    <div class="filters">${sel}</div>
+    <div class="section-title"><h2 style="font-size:18px">2027 예상 로스터 짜기</h2><p>${esc(team.name)} · 내 예상은 이 브라우저에만 저장돼요</p></div>
     <div class="depth"><div class="rb-wrap">
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
         <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(pool, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}</div></div>
@@ -585,7 +584,6 @@ function renderRoster(teamId) {
 }
 document.addEventListener("change", e => {
   const el = e.target.closest("select[data-g]");
-  if (e.target.id === "rb-team") { state.rbTeam = e.target.value; render(); return; }
   if (!el) return;
   const id = state.rbTeam, d = state.teams[id] || {};
   const cur = rbLoad(id) || rbDefault(d);
@@ -614,7 +612,7 @@ document.addEventListener("change", e => {
 
 function route() {
   const h = (location.hash || "").slice(1);
-  return TEAMS.some(t => t.id === h) || h === "fa" || h === "timeline" || h === "roster" ? h : "overview";
+  return TEAMS.some(t => t.id === h) || h === "fa" || h === "timeline" ? h : "overview";
 }
 
 function render() {
@@ -630,8 +628,8 @@ function render() {
     return;
   }
   const team = TEAMS.find(t => t.id === r);
-  view.innerHTML = team ? renderTeam(team) : r === "fa" ? renderFA() : r === "timeline" ? renderTimeline() : r === "roster" ? renderRoster(state.rbTeam || "ssg") : renderOverview();
-  const sub = team ? team.name : r === "fa" ? "FA 트래커" : r === "timeline" ? "타임라인" : r === "roster" ? "예상 로스터" : "";
+  view.innerHTML = team ? renderTeam(team) : r === "fa" ? renderFA() : r === "timeline" ? renderTimeline() : renderOverview();
+  const sub = team ? team.name : r === "fa" ? "FA 트래커" : r === "timeline" ? "타임라인" : "";
   document.title = sub ? `${sub} · 2027 KBO 스토브리그` : "2027 KBO 스토브리그";
 }
 
