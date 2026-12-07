@@ -507,6 +507,8 @@ function rbPos(p) {
   p = String(p || "");
   const r = new Set();
   if (/투수|SP|RP|^P$|선발|불펜|마무리/.test(p)) r.add("P");
+  if (/SP|선발/.test(p)) r.add("SP");
+  if (/RP|불펜|마무리/.test(p)) r.add("RP");
   if (/포수|^C$/.test(p)) r.add("C");
   if (/1루|1B/.test(p)) r.add("1B");
   if (/2루|2B/.test(p)) r.add("2B");
@@ -528,12 +530,15 @@ function rbPool(d, extra) {
   const bad = n => /\d+\s*명/.test(n);
   const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name.replace(/\s*\(.*?\)\s*$/, "")));
   const news = new Set(its.filter(it => it.dir === "in").map(it => it.name));
+  (d.poolExclude || []).forEach(n => outs.add(n));
   const map = new Map();
   const add = (n, pos) => { if (!n || bad(n) || outs.has(n)) return; const o = map.get(n) || { name: n, pos: new Set() }; rbPos(pos).forEach(x => o.pos.add(x)); map.set(n, o); };
   const dp = d.depth || {};
   [].concat(dp.lineup || [], dp.rotation || [], dp.bullpen || []).filter(s => s.status !== "out").forEach(s => add(s.name, s.pos));
   its.filter(it => it.dir !== "out").forEach(it => add(it.name, it.pos));
   ((d.roster || {}).foreign || []).forEach(x => { const m = String(x).match(/^(.*?)\s*\((.*?)\)/); add((m ? m[1] : String(x)).trim(), m ? m[2] : ""); });
+  const guess = new Set(map.keys());
+  (d.pool || []).forEach(([n, pos]) => { const had = map.has(n); add(n, pos); if (!had && map.has(n)) map.get(n).unv = true; });
   (extra || []).forEach(n => add(n, ""));
   return { list: [...map.values()], outs, news };
 }
@@ -543,13 +548,18 @@ function rbDefault(d) {
   [...RB_FIELD.map(f => f[0]), "DH"].forEach(k => { const m = (dp.lineup || []).find(x => x.pos === k); o.lineup[k] = m && ok(m.name) ? m.name : ""; });
   RB_PIT.rotation.forEach((_, i) => { const m = (dp.rotation || [])[i]; o.rotation[i] = m && ok(m.name) ? m.name : ""; });
   RB_PIT.bullpen.forEach((_, i) => { const m = (dp.bullpen || [])[i]; o.bullpen[i] = m && ok(m.name) ? m.name : ""; });
+  const used = new Set([].concat(Object.values(o.lineup), o.rotation, o.bullpen).filter(Boolean));
+  const take = (tag, bat) => { const p = pool.list.find(x => !used.has(x.name) && x.pos.has(tag) && (bat ? !x.pos.has("P") : true)); if (p) used.add(p.name); return p ? p.name : ""; };
+  Object.keys(o.lineup).forEach(k => { if (!o.lineup[k]) o.lineup[k] = take(k, true); });
+  o.rotation = o.rotation.map(n => n || take("SP"));
+  o.bullpen = o.bullpen.map(n => n || take("RP"));
   return o;
 }
 function rbSelect(pool, slotKey, g, idx, val, isP) {
   const fit = pool.list.filter(p => isP ? p.pos.has("P") : (slotKey === "DH" ? !p.pos.has("P") : p.pos.has(slotKey)));
   const fitN = new Set(fit.map(p => p.name));
   const rest = pool.list.filter(p => !fitN.has(p.name) && (isP ? true : !p.pos.has("P") || p.pos.size === 0));
-  const opt = p => `<option value="${esc(p.name)}" ${p.name === val ? "selected" : ""}>${esc(p.name)}${pool.news.has(p.name) ? " ★" : ""}</option>`;
+  const opt = p => `<option value="${esc(p.name)}" ${p.name === val ? "selected" : ""}>${esc(p.name)}${pool.news.has(p.name) ? " ★" : ""}${p.unv ? " ?" : ""}</option>`;
   const stray = val && !pool.list.some(p => p.name === val) ? `<option value="${esc(val)}" selected>${esc(val)} (이탈/미등록)</option>` : "";
   return `<select data-g="${g}" data-k="${esc(slotKey)}" data-i="${idx}" class="${stray ? "warn" : ""}">
     <option value="">— 비어 있음 —</option>${stray}
@@ -574,7 +584,7 @@ function renderRoster(teamId) {
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
         <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(pool, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}</div></div>
       <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}</div></div>
-      <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · 칸마다 해당 포지션이 가능한 선수가 위에 떠요. 목록에 없으면 「직접 입력」을 쓰세요.</p>
+      <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 칸마다 해당 포지션이 가능한 선수가 위에 떠요. 목록에 없으면 「직접 입력」을 쓰세요.</p>
       <div><button id="rb-reset">초기화</button></div></div>
     <section class="depth"><h3>아직 자리가 없는 선수</h3>
       <div class="rb-bench">${unplaced.map(p => `<span class="rb-chip ${pool.news.has(p.name) ? "new" : ""}">${esc(p.name)}</span>`).join("") || `<span class="empty">없음</span>`}</div>
