@@ -545,14 +545,22 @@ function rbPool(d, extra) {
 function rbDefault(d) {
   const dp = d.depth || {}, pool = rbPool(d), o = { lineup: {}, rotation: [], bullpen: [] };
   const ok = n => n && !pool.outs.has(n);
-  [...RB_FIELD.map(f => f[0]), "DH"].forEach(k => { const m = (dp.lineup || []).find(x => x.pos === k); o.lineup[k] = m && ok(m.name) ? m.name : ""; });
-  RB_PIT.rotation.forEach((_, i) => { const m = (dp.rotation || [])[i]; o.rotation[i] = m && ok(m.name) ? m.name : ""; });
-  RB_PIT.bullpen.forEach((_, i) => { const m = (dp.bullpen || [])[i]; o.bullpen[i] = m && ok(m.name) ? m.name : ""; });
-  const used = new Set([].concat(Object.values(o.lineup), o.rotation, o.bullpen).filter(Boolean));
-  const take = (tag, bat) => { const p = pool.list.find(x => !used.has(x.name) && x.pos.has(tag) && (bat ? !x.pos.has("P") : true)); if (p) used.add(p.name); return p ? p.name : ""; };
-  Object.keys(o.lineup).forEach(k => { if (!o.lineup[k]) o.lineup[k] = take(k, true); });
-  o.rotation = o.rotation.map(n => n || take("SP"));
-  o.bullpen = o.bullpen.map(n => n || take("RP"));
+  const used = new Set();
+  const seeded = (d.pool || []).map(x => x[0]).filter(n => ok(n));
+  const sp = new Map((d.pool || []).map(x => [x[0], rbPos(x[1])]));
+  const fromPool = (tag) => { const n = seeded.find(x => !used.has(x) && sp.get(x).has(tag)); if (n) used.add(n); return n || ""; };
+  const keys = [...RB_FIELD.map(f => f[0]), "DH"];
+  keys.forEach(k => { o.lineup[k] = fromPool(k); });
+  o.rotation = RB_PIT.rotation.map(() => fromPool("SP"));
+  o.bullpen = RB_PIT.bullpen.map(() => fromPool("RP"));
+  const take = n => { if (ok(n) && !used.has(n)) { used.add(n); return n; } return ""; };
+  keys.forEach(k => { if (!o.lineup[k]) { const m = (dp.lineup || []).find(x => x.pos === k); o.lineup[k] = m ? take(m.name) : ""; } });
+  o.rotation = o.rotation.map((n, i) => n || take(((dp.rotation || [])[i] || {}).name));
+  o.bullpen = o.bullpen.map((n, i) => n || take(((dp.bullpen || [])[i] || {}).name));
+  const fill = (tag, bat) => { const p = pool.list.find(x => !used.has(x.name) && x.pos.has(tag) && (!bat || !x.pos.has("P"))); if (p) used.add(p.name); return p ? p.name : ""; };
+  keys.forEach(k => { if (!o.lineup[k]) o.lineup[k] = fill(k, true); });
+  o.rotation = o.rotation.map(n => n || fill("SP") || fill("P"));
+  o.bullpen = o.bullpen.map(n => n || fill("RP") || fill("P"));
   return o;
 }
 function rbSelect(pool, slotKey, g, idx, val, isP) {
