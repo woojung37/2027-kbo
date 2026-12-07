@@ -1582,6 +1582,18 @@
           "source": "마이데일리(구단 발표)",
           "url": "https://www.mydaily.co.kr/page/view/2026120714391796038",
           "impact": 2
+        },
+        {
+          "cat": "fa",
+          "dir": "stay",
+          "name": "김태군",
+          "pos": "포수",
+          "detail": "FA 재계약(잔류). 3년 총액 25억(계약금 10억 포함). 구단 공식 발표 12/7, 전상현 다년계약에 이은 집안 단속",
+          "status": "확정",
+          "date": "2026-12-07",
+          "source": "마이데일리·OSEN(구단 공식 발표)",
+          "url": "https://www.mydaily.co.kr/page/view/2026120716355955837",
+          "impact": 2
         }
       ],
       "roster": {
@@ -8153,10 +8165,12 @@
         "team": "kia",
         "pos": "포수",
         "grade": "B",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616",
-        "kind": "비FA 다년계약(3년 25억) 종료"
+        "status": "잔류",
+        "source": "마이데일리(KIA 공식 발표 12/7)",
+        "url": "https://www.mydaily.co.kr/page/view/2026120716355955837",
+        "kind": "비FA 다년계약(3년 25억) 종료",
+        "newTeam": "KIA",
+        "contract": "3년 총액 25억(계약금 10억 포함)"
       },
       {
         "name": "박동원",
