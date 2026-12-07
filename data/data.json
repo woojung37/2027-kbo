@@ -147,6 +147,30 @@
           "source": "뉴스핌/일간스포츠(KT 발표)",
           "url": "https://www.newspim.com/news/view/20261204000514",
           "impact": 2
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "문상철 타격 보조코치",
+          "pos": "1군 타격 보조 (2027)",
+          "detail": "올해 은퇴한 KT 원클럽 타자(35, 2군 통산 홈런왕). 김강 코치 한화 이동으로 빈 자리, 박경수 메인코치와 함께. 원래 프런트 연수 예정이었으나 현장 요청으로 지도자 데뷔",
+          "status": "확정",
+          "date": "2026-12-06",
+          "source": "스포츠경향",
+          "url": "https://sports.khan.co.kr/article/202612061654003",
+          "impact": 1
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "박경수 타격 메인코치",
+          "pos": "1군 타격 메인 (2027)",
+          "detail": "문상철 기사에서 '신임 타격 메인코치'로 언급(별도 선임 기사는 미확인)",
+          "status": "유력",
+          "date": "2026-12-06",
+          "source": "스포츠경향",
+          "url": "https://sports.khan.co.kr/article/202612061654003",
+          "impact": 2
         }
       ],
       "roster": {
@@ -182,7 +206,7 @@
           "url": "https://www.xportsnews.com/article/2220498"
         }
       ],
-      "updatedAt": "2026-12-04",
+      "updatedAt": "2026-12-07",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (재경일보 10/12)",
@@ -2356,14 +2380,14 @@
         {
           "cat": "fa",
           "dir": "stay",
-          "name": "박동원·홍창기 (LG FA)",
-          "text": "LG가 11/19(시장 3일차) 두 선수와 면담, 금액 제시는 아직 안 함(차명석 단장 '시장에서 무슨 일이 벌어질지 모른다'). 박동원 잔류와 별개로 SSG 방출 김민식 영입 준비 보도",
-          "date": "2026-11-20",
-          "source": "SPOTV뉴스",
-          "url": "https://spotvnews.co.kr/news/articleView.html?idxno=1020938"
+          "name": "홍창기·박동원 (LG FA)",
+          "text": "LG가 11/19 두 선수와 면담, 금액 제시 전. OSEN 12/7: 홍창기에 두산이 관심을 인정(두산 측 입장), KIA도 거론, NC 참전 가능성. 아직 계약 발표 없음",
+          "date": "2026-12-07",
+          "source": "OSEN",
+          "url": "https://osen.co.kr/article/G1112920131"
         }
       ],
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-07",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
