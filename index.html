@@ -537,6 +537,7 @@ function rbPool(d, extra) {
   [].concat(dp.lineup || [], dp.rotation || [], dp.bullpen || []).filter(s => s.status !== "out").forEach(s => add(s.name, s.pos));
   its.filter(it => it.dir !== "out").forEach(it => add(it.name, it.pos));
   ((d.roster || {}).foreign || []).forEach(x => { const m = String(x).match(/^(.*?)\s*\((.*?)\)/); add((m ? m[1] : String(x)).trim(), m ? m[2] : ""); });
+  (d.roster2027 || []).forEach(([n, pos]) => add(n, pos));
   const guess = new Set(map.keys());
   (d.pool || []).forEach(([n, pos]) => { const had = map.has(n); add(n, pos); if (!had && map.has(n)) map.get(n).unv = true; });
   (extra || []).forEach(n => add(n, ""));
