@@ -532,6 +532,7 @@ function rbPool(d, extra) {
   const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name.replace(/\s*\(.*?\)\s*$/, "")));
   const news = new Set(its.filter(it => it.dir === "in").map(it => it.name));
   (d.poolExclude || []).forEach(n => outs.add(n));
+  (d.poolKeep || []).forEach(n => outs.delete(n));
   const keep = new Set(its.filter(it => it.dir !== "out").map(it => it.name));
   its.filter(it => it.dir === "out" && /재계약 (불가|제외)|보류선수 명단 제외/.test(it.name)).forEach(it => {
     String(it.detail || "").replace(/\([^)]*\)/g, "·").replace(/투수|포수|내야수|외야수|야수|[+]/g, "·").split(/[·,，、\s]+/)
