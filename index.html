@@ -198,6 +198,8 @@ table.board { width: 100%; border-collapse: collapse; min-width: 760px; font-siz
 .rb-pit { display: grid; gap: 14px; align-content: start; }
 .rb-bench { display: flex; flex-wrap: wrap; gap: 6px; }
 .rb-chip { font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+button.rb-chip { font: inherit; font-size: 13px; cursor: pointer; color: inherit; }
+button.rb-chip:hover { border-color: var(--plus); }
 .rb-chip.new { color: var(--plus); border-color: var(--plus); }
 .rb-chip.out { color: var(--minus); border-color: var(--minus); text-decoration: line-through; }
 .rb button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
@@ -613,8 +615,8 @@ function renderRoster(teamId) {
       <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 9 + 야수 14)</span></p>
       <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 칸마다 해당 포지션이 가능한 선수가 위에 떠요. 목록에 없으면 「직접 입력」을 쓰세요.</p>
       <div><button id="rb-reset">초기화</button></div></div>
-    <section class="depth"><h3>아직 자리가 없는 선수</h3>
-      <div class="rb-bench">${unplaced.map(p => `<span class="rb-chip ${pool.news.has(p.name) ? "new" : ""}">${esc(p.name)}${p.rookie ? "·신인" : ""}</span>`).join("") || `<span class="empty">없음</span>`}</div>
+    <section class="depth"><h3>아직 자리가 없는 선수 <span style="font-size:12px;font-weight:400;color:var(--muted)">· 눌러서 로스터에 넣기 (28명까지)</span></h3>
+      <div class="rb-bench">${unplaced.map(p => `<button type="button" class="rb-chip ${pool.news.has(p.name) ? "new" : ""}" data-rb-add="${esc(p.name)}" title="눌러서 로스터에 넣기">${esc(p.name)}${p.rookie ? "·신인" : ""}</button>`).join("") || `<span class="empty">없음</span>`}</div>
       <h3 style="margin-top:6px">이탈한 선수</h3>
       <div class="rb-bench">${[...pool.outs].map(n => `<span class="rb-chip out">${esc(n)}</span>`).join("") || `<span class="empty">없음</span>`}</div>
     </section></section>`;
@@ -632,6 +634,28 @@ document.addEventListener("change", e => {
   if (el.dataset.g === "lineup") cur.lineup[el.dataset.k] = v; else { cur[el.dataset.g] = cur[el.dataset.g] || []; cur[el.dataset.g][+el.dataset.i] = v; }
   rbSave(id, cur);
   render();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rb-add]"); if (!b) return;
+  const id = state.rbTeam, d = state.teams[id] || {};
+  const cur = rbLoad(id) || rbDefault(d);
+  cur.lineup = cur.lineup || {}; cur.rotation = cur.rotation || []; cur.bullpen = cur.bullpen || []; cur.bench = cur.bench || [];
+  const name = b.dataset.rbAdd, pool = rbPool(d, cur.extra);
+  const total = Object.values(cur.lineup).filter(Boolean).length + [cur.rotation, cur.bullpen, cur.bench].reduce((a, x) => a + x.filter(Boolean).length, 0);
+  const pl = pool.list.find(x => x.name === name), pos = pl ? pl.pos : new Set();
+  const freeIn = (arr, n) => { for (let i = 0; i < n; i++) if (!arr[i]) return i; return -1; };
+  let done = false;
+  if (pos.has("P")) {
+    const order = pos.has("SP") && !pos.has("RP") ? ["rotation", "bullpen"] : ["bullpen", "rotation"];
+    for (const g of order) { const i = freeIn(cur[g], RB_PIT[g].length); if (i >= 0) { cur[g][i] = name; done = true; break; } }
+  } else {
+    const k = [...pos].find(t => RB_FIELD.some(f => f[0] === t) && !cur.lineup[t]);
+    if (k) { cur.lineup[k] = name; done = true; }
+    else if (!cur.lineup.DH) { cur.lineup.DH = name; done = true; }
+    else { const i = freeIn(cur.bench, RB_PIT.bench.length); if (i >= 0) { cur.bench[i] = name; done = true; } }
+  }
+  if (!done) { alert(total >= 28 ? "1군 엔트리 28명이 가득 찼어요. 위 칸에서 한 명을 빼거나 바꿔주세요." : "맞는 빈칸이 없어요. 위 칸에서 직접 골라주세요."); return; }
+  rbSave(id, cur); render();
 });
 document.addEventListener("click", e => {
   if (e.target.id !== "rb-reset") return;
