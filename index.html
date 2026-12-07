@@ -527,6 +527,14 @@ function rbPos(p) {
 const rbKey = id => "rb2027:" + id;
 function rbLoad(id) { try { return JSON.parse(localStorage.getItem(rbKey(id)) || "null"); } catch (e) { return null; } }
 function rbSave(id, v) { try { localStorage.setItem(rbKey(id), JSON.stringify(v)); } catch (e) {} }
+function rbSharedFromHash() {
+  const m = /^#([a-z]+)\?rb=(.+)$/.exec(location.hash || "");
+  if (!m) return null;
+  try { const cur = JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/-/g, "+").replace(/_/g, "/"))))); return cur && cur.lineup ? { team: m[1], cur } : null; } catch (e) { return null; }
+}
+function rbEncode(cur) { return btoa(unescape(encodeURIComponent(JSON.stringify(cur)))).replace(/\+/g, "-").replace(/\//g, "_"); }
+function rbCur(id, d) { const sh = rbSharedFromHash(); return sh && sh.team === id ? sh.cur : (rbLoad(id) || rbDefault(d)); }
+function rbClearShared(id) { if (rbSharedFromHash()) history.replaceState(null, "", "#" + id); }
 function rbPool(d, extra) {
   const its = items(d).filter(it => it.cat !== "coach" && it.cat !== "draft");
   const drafts = items(d).filter(it => it.cat === "draft" && it.dir !== "out");
@@ -598,7 +606,8 @@ function rbSelect(pool, slotKey, g, idx, val, isP) {
 function renderRoster(teamId) {
   const team = TEAMS.find(t => t.id === teamId) || TEAMS[0];
   const d = state.teams[team.id] || {};
-  const cur0 = rbLoad(team.id) || rbDefault(d);
+  const sh = rbSharedFromHash(), isShared = !!(sh && sh.team === team.id);
+  const cur0 = rbCur(team.id, d);
   const pool = rbPool(d, cur0.extra);
   const cur = cur0;
   const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || [], cur.bench || []).filter(Boolean));
@@ -609,13 +618,14 @@ function renderRoster(teamId) {
     `<div class="rb-row"><span class="p">${p}</span>${rbSelect(poolSel, p, g, i, (cur[g] || [])[i] || "", g !== "bench")}</div>`).join("")}</div>`;
   return `<section class="rb">
     <div class="section-title"><h2 style="font-size:18px">2027 예상 로스터 짜기</h2><p>${esc(team.name)} · 내 예상은 이 브라우저에만 저장돼요</p></div>
+    ${isShared ? `<div class="depth" style="border-color:var(--plus)"><b>공유받은 로스터를 보고 있어요.</b> <button id="rb-keep">내 로스터로 저장</button> <button id="rb-mine">내 로스터 보기</button></div>` : ""}
     <div class="depth"><div class="rb-wrap">
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
         <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(poolSel, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}</div></div>
       <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}${pitchers("bench")}</div></div>
       <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 9 + 야수 14)</span></p>
       <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 위 칸에서는 지금 엔트리에 있는 선수끼리만 자리를 바꿀 수 있어요. 새로 넣으려면 아래 선수 칩을 누르세요.</p>
-      <div><button id="rb-reset">초기화</button></div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="rb-share">공유 링크 복사</button><button id="rb-reset">초기화</button></div></div>
     <section class="depth"><h3>아직 자리가 없는 선수 <span style="font-size:12px;font-weight:400;color:var(--muted)">· 눌러서 로스터에 넣기 (28명까지)</span></h3>
       <div class="rb-bench">${unplaced.map(p => `<button type="button" class="rb-chip ${pool.news.has(p.name) ? "new" : ""}" data-rb-add="${esc(p.name)}" title="눌러서 로스터에 넣기">${esc(p.name)}${p.rookie ? "·신인" : ""}</button>`).join("") || `<span class="empty">없음</span>`}</div>
       <h3 style="margin-top:6px">이탈한 선수</h3>
@@ -626,7 +636,7 @@ document.addEventListener("change", e => {
   const el = e.target.closest("select[data-g]");
   if (!el) return;
   const id = state.rbTeam, d = state.teams[id] || {};
-  const cur = rbLoad(id) || rbDefault(d);
+  const cur = rbCur(id, d);
   let v = el.value;
   if (v === "__custom") {
     v = (prompt("선수 이름을 입력하세요") || "").trim();
@@ -639,13 +649,13 @@ document.addEventListener("change", e => {
     ["rotation", "bullpen", "bench"].forEach(g => (cur[g] || []).forEach((n, i) => { if (n === v && !(gI === g && i === iI)) cur[g][i] = oldV || ""; }));
   }
   if (el.dataset.g === "lineup") cur.lineup[el.dataset.k] = v; else { cur[el.dataset.g] = cur[el.dataset.g] || []; cur[el.dataset.g][+el.dataset.i] = v; }
-  rbSave(id, cur);
+  rbSave(id, cur); rbClearShared(id);
   render();
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-rb-add]"); if (!b) return;
   const id = state.rbTeam, d = state.teams[id] || {};
-  const cur = rbLoad(id) || rbDefault(d);
+  const cur = rbCur(id, d);
   cur.lineup = cur.lineup || {}; cur.rotation = cur.rotation || []; cur.bullpen = cur.bullpen || []; cur.bench = cur.bench || [];
   const name = b.dataset.rbAdd, pool = rbPool(d, cur.extra);
   const total = Object.values(cur.lineup).filter(Boolean).length + [cur.rotation, cur.bullpen, cur.bench].reduce((a, x) => a + x.filter(Boolean).length, 0);
@@ -662,10 +672,23 @@ document.addEventListener("click", e => {
     else { const i = freeIn(cur.bench, RB_PIT.bench.length); if (i >= 0) { cur.bench[i] = name; done = true; } }
   }
   if (!done) { alert(total >= 28 ? "1군 엔트리 28명이 가득 찼어요. 위 칸에서 한 명을 빼거나 바꿔주세요." : "맞는 빈칸이 없어요. 위 칸에서 직접 골라주세요."); return; }
-  rbSave(id, cur); render();
+  rbSave(id, cur); rbClearShared(id); render();
+});
+document.addEventListener("click", e => {
+  const id = state.rbTeam, d = state.teams[id] || {};
+  if (e.target.id === "rb-share") {
+    const url = location.href.split("#")[0] + "#" + id + "?rb=" + rbEncode(rbCur(id, d));
+    const done = () => { e.target.textContent = "복사됐어요!"; setTimeout(() => { e.target.textContent = "공유 링크 복사"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => prompt("이 링크를 복사하세요", url));
+    else prompt("이 링크를 복사하세요", url);
+    return;
+  }
+  if (e.target.id === "rb-keep") { rbSave(id, rbCur(id, d)); rbClearShared(id); render(); return; }
+  if (e.target.id === "rb-mine") { rbClearShared(id); render(); return; }
 });
 document.addEventListener("click", e => {
   if (e.target.id !== "rb-reset") return;
+  rbClearShared(state.rbTeam);
   try { localStorage.removeItem(rbKey(state.rbTeam)); } catch (x) {}
   render();
 });
@@ -679,7 +702,7 @@ document.addEventListener("change", e => {
 });
 
 function route() {
-  const h = (location.hash || "").slice(1);
+  const h = (location.hash || "").slice(1).split("?")[0];
   return TEAMS.some(t => t.id === h) || h === "fa" || h === "timeline" ? h : "overview";
 }
 
