@@ -180,6 +180,28 @@ table.board { width: 100%; border-collapse: collapse; min-width: 760px; font-siz
 .pill.move { background: var(--minus-bg); color: var(--minus); }
 .pill.done { background: var(--bg); color: var(--fg); border: 1px solid var(--line); }
 .grade { font-family: var(--f-num); font-weight: 600; }
+
+/* roster builder */
+.rb { display: grid; gap: 14px; }
+.rb-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 760px) { .rb-wrap { grid-template-columns: 1fr; } }
+.rb-field { position: relative; min-height: 440px; border-radius: 12px; background: #2f7d4f; overflow: hidden; }
+@media (prefers-color-scheme: dark) { .rb-field { background: #1f5a38; } }
+.rb-diamond { position: absolute; left: 50%; top: 58%; width: 38%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(45deg); background: #c9a36b; opacity: .55; border: 2px solid rgba(255,255,255,.7); }
+.rb-spot { position: absolute; transform: translate(-50%, -50%); width: 30%; min-width: 96px; display: grid; gap: 2px; }
+.rb-spot select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 13px; padding: 5px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.rb select.warn { border-color: var(--minus); }
+.rb-pos { font-family: var(--f-num); font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); text-align: center; }
+.rb-row { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 6px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.rb-row .p { font-family: var(--f-num); font-size: 12px; color: var(--muted); }
+.rb-row select { min-width: 0; width: 100%; box-sizing: border-box; font: inherit; font-size: 13px; padding: 5px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.rb-pit { display: grid; gap: 14px; align-content: start; }
+.rb-bench { display: flex; flex-wrap: wrap; gap: 6px; }
+.rb-chip { font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.rb-chip.new { color: var(--plus); border-color: var(--plus); }
+.rb-chip.out { color: var(--minus); border-color: var(--minus); text-decoration: line-through; }
+.rb button { font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+
 /* depth chart */
 .depth { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 14px; }
 .depth h3 { font-size: 15px; font-weight: 800; }
@@ -231,7 +253,7 @@ const CATS = [
   { id: "coach", label: "감독·코치" },
 ];
 const CAT_LABEL = Object.fromEntries(CATS.map(c => [c.id, c.label]));
-const state = { teams: {}, meta: null, loaded: false, unavailable: false };
+const state = { teams: {}, meta: null, loaded: false, unavailable: false, rbTeam: "ssg" };
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
@@ -254,7 +276,7 @@ function tally(t) {
 function renderNav(route) {
   const nav = document.getElementById("nav");
   const cur = r => route === r ? 'aria-current="page"' : "";
-  const links = [`<a href="#overview" ${cur("overview")}>전체 비교</a>`, `<a href="#fa" ${cur("fa")}>FA 트래커</a>`, `<a href="#timeline" ${cur("timeline")}>타임라인</a>`]
+  const links = [`<a href="#overview" ${cur("overview")}>전체 비교</a>`, `<a href="#fa" ${cur("fa")}>FA 트래커</a>`, `<a href="#timeline" ${cur("timeline")}>타임라인</a>`, `<a href="#roster" ${cur("roster")}>예상 로스터</a>`]
     .concat(TEAMS.map(t => `<a href="#${t.id}" style="--c:${t.c}" ${route === t.id ? 'aria-current="page"' : ""}><span class="dot"></span>${esc(t.name)}</a>`));
   nav.innerHTML = links.join("");
   const active = nav.querySelector('[aria-current="page"]');
@@ -470,6 +492,118 @@ function renderDepth(d) {
   </section>`;
 }
 
+
+
+const RB_FIELD = [
+  ["LF", 19, 18], ["CF", 50, 8], ["RF", 81, 18],
+  ["SS", 34, 44], ["2B", 66, 44],
+  ["3B", 19, 62], ["1B", 81, 62],
+  ["C", 50, 86],
+];
+const RB_PIT = { rotation: ["SP1","SP2","SP3","SP4","SP5"], bullpen: ["마무리","필승1","필승2"] };
+const RB_LABEL = { rotation: "선발 로테이션", bullpen: "불펜" };
+function rbPos(p) {
+  p = String(p || "");
+  const r = new Set();
+  if (/투수|SP|RP|^P$|선발|불펜|마무리/.test(p)) r.add("P");
+  if (/포수|^C$/.test(p)) r.add("C");
+  if (/1루|1B/.test(p)) r.add("1B");
+  if (/2루|2B/.test(p)) r.add("2B");
+  if (/3루|3B/.test(p)) r.add("3B");
+  if (/유격|SS/.test(p)) r.add("SS");
+  if (/내야/.test(p)) ["1B","2B","3B","SS"].forEach(x => r.add(x));
+  if (/좌익|LF/.test(p)) r.add("LF");
+  if (/중견|CF/.test(p)) r.add("CF");
+  if (/우익|RF/.test(p)) r.add("RF");
+  if (/외야/.test(p)) ["LF","CF","RF"].forEach(x => r.add(x));
+  if (/지명|DH|타자/.test(p)) r.add("DH");
+  return r;
+}
+const rbKey = id => "rb2027:" + id;
+function rbLoad(id) { try { return JSON.parse(localStorage.getItem(rbKey(id)) || "null"); } catch (e) { return null; } }
+function rbSave(id, v) { try { localStorage.setItem(rbKey(id), JSON.stringify(v)); } catch (e) {} }
+function rbPool(d, extra) {
+  const its = items(d).filter(it => it.cat !== "coach" && it.cat !== "draft");
+  const bad = n => /\d+\s*명/.test(n);
+  const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name));
+  const news = new Set(its.filter(it => it.dir === "in").map(it => it.name));
+  const map = new Map();
+  const add = (n, pos) => { if (!n || bad(n) || outs.has(n)) return; const o = map.get(n) || { name: n, pos: new Set() }; rbPos(pos).forEach(x => o.pos.add(x)); map.set(n, o); };
+  const dp = d.depth || {};
+  [].concat(dp.lineup || [], dp.rotation || [], dp.bullpen || []).filter(s => s.status !== "out").forEach(s => add(s.name, s.pos));
+  its.filter(it => it.dir !== "out").forEach(it => add(it.name, it.pos));
+  ((d.roster || {}).foreign || []).forEach(x => { const m = String(x).match(/^(.*?)\s*\((.*?)\)/); add((m ? m[1] : String(x)).trim(), m ? m[2] : ""); });
+  (extra || []).forEach(n => add(n, ""));
+  return { list: [...map.values()], outs, news };
+}
+function rbDefault(d) {
+  const dp = d.depth || {}, pool = rbPool(d), o = { lineup: {}, rotation: [], bullpen: [] };
+  const ok = n => n && !pool.outs.has(n);
+  [...RB_FIELD.map(f => f[0]), "DH"].forEach(k => { const m = (dp.lineup || []).find(x => x.pos === k); o.lineup[k] = m && ok(m.name) ? m.name : ""; });
+  RB_PIT.rotation.forEach((_, i) => { const m = (dp.rotation || [])[i]; o.rotation[i] = m && ok(m.name) ? m.name : ""; });
+  RB_PIT.bullpen.forEach((_, i) => { const m = (dp.bullpen || [])[i]; o.bullpen[i] = m && ok(m.name) ? m.name : ""; });
+  return o;
+}
+function rbSelect(pool, slotKey, g, idx, val, isP) {
+  const fit = pool.list.filter(p => isP ? p.pos.has("P") : (slotKey === "DH" ? !p.pos.has("P") : p.pos.has(slotKey)));
+  const fitN = new Set(fit.map(p => p.name));
+  const rest = pool.list.filter(p => !fitN.has(p.name) && (isP ? true : !p.pos.has("P") || p.pos.size === 0));
+  const opt = p => `<option value="${esc(p.name)}" ${p.name === val ? "selected" : ""}>${esc(p.name)}${pool.news.has(p.name) ? " ★" : ""}</option>`;
+  const stray = val && !pool.list.some(p => p.name === val) ? `<option value="${esc(val)}" selected>${esc(val)} (이탈/미등록)</option>` : "";
+  return `<select data-g="${g}" data-k="${esc(slotKey)}" data-i="${idx}" class="${stray ? "warn" : ""}">
+    <option value="">— 비어 있음 —</option>${stray}
+    ${fit.length ? `<optgroup label="${isP ? "투수" : slotKey + " 가능"}">${fit.map(opt).join("")}</optgroup>` : ""}
+    ${rest.length ? `<optgroup label="그 외 선수">${rest.map(opt).join("")}</optgroup>` : ""}
+    <option value="__custom">직접 입력…</option></select>`;
+}
+function renderRoster(teamId) {
+  const team = TEAMS.find(t => t.id === teamId) || TEAMS[0];
+  const d = state.teams[team.id] || {};
+  const cur0 = rbLoad(team.id) || rbDefault(d);
+  const pool = rbPool(d, cur0.extra);
+  const cur = cur0;
+  const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || []).filter(Boolean));
+  const unplaced = pool.list.filter(p => !placed.has(p.name));
+  const sel = `<select id="rb-team" aria-label="구단 선택">${TEAMS.map(t => `<option value="${t.id}" ${t.id === team.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select>`;
+  const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-pos">${k}</span>${rbSelect(pool, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}</div>`;
+  const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${RB_PIT[g].map((p, i) =>
+    `<div class="rb-row"><span class="p">${p}</span>${rbSelect(pool, p, g, i, (cur[g] || [])[i] || "", true)}</div>`).join("")}</div>`;
+  return `<section class="rb">
+    <div class="section-title"><h2>2027 예상 로스터 짜기</h2><p>내 예상은 이 브라우저에만 저장돼요</p></div>
+    <div class="filters">${sel}</div>
+    <div class="depth"><div class="rb-wrap">
+      <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
+        <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(pool, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}</div></div>
+      <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}</div></div>
+      <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · 칸마다 해당 포지션이 가능한 선수가 위에 떠요. 목록에 없으면 「직접 입력」을 쓰세요.</p>
+      <div><button id="rb-reset">초기화</button></div></div>
+    <section class="depth"><h3>아직 자리가 없는 선수</h3>
+      <div class="rb-bench">${unplaced.map(p => `<span class="rb-chip ${pool.news.has(p.name) ? "new" : ""}">${esc(p.name)}</span>`).join("") || `<span class="empty">없음</span>`}</div>
+      <h3 style="margin-top:6px">이탈한 선수</h3>
+      <div class="rb-bench">${[...pool.outs].map(n => `<span class="rb-chip out">${esc(n)}</span>`).join("") || `<span class="empty">없음</span>`}</div>
+    </section></section>`;
+}
+document.addEventListener("change", e => {
+  const el = e.target.closest("select[data-g]");
+  if (e.target.id === "rb-team") { state.rbTeam = e.target.value; render(); return; }
+  if (!el) return;
+  const id = state.rbTeam, d = state.teams[id] || {};
+  const cur = rbLoad(id) || rbDefault(d);
+  let v = el.value;
+  if (v === "__custom") {
+    v = (prompt("선수 이름을 입력하세요") || "").trim();
+    if (v) cur.extra = [...new Set([...(cur.extra || []), v])];
+  }
+  if (el.dataset.g === "lineup") cur.lineup[el.dataset.k] = v; else cur[el.dataset.g][+el.dataset.i] = v;
+  rbSave(id, cur);
+  render();
+});
+document.addEventListener("click", e => {
+  if (e.target.id !== "rb-reset") return;
+  try { localStorage.removeItem(rbKey(state.rbTeam)); } catch (x) {}
+  render();
+});
+
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-cat]"); if (!b) return;
   tlFilter.cat = b.dataset.cat; render();
@@ -480,7 +614,7 @@ document.addEventListener("change", e => {
 
 function route() {
   const h = (location.hash || "").slice(1);
-  return TEAMS.some(t => t.id === h) || h === "fa" || h === "timeline" ? h : "overview";
+  return TEAMS.some(t => t.id === h) || h === "fa" || h === "timeline" || h === "roster" ? h : "overview";
 }
 
 function render() {
@@ -496,8 +630,8 @@ function render() {
     return;
   }
   const team = TEAMS.find(t => t.id === r);
-  view.innerHTML = team ? renderTeam(team) : r === "fa" ? renderFA() : r === "timeline" ? renderTimeline() : renderOverview();
-  const sub = team ? team.name : r === "fa" ? "FA 트래커" : r === "timeline" ? "타임라인" : "";
+  view.innerHTML = team ? renderTeam(team) : r === "fa" ? renderFA() : r === "timeline" ? renderTimeline() : r === "roster" ? renderRoster(state.rbTeam || "ssg") : renderOverview();
+  const sub = team ? team.name : r === "fa" ? "FA 트래커" : r === "timeline" ? "타임라인" : r === "roster" ? "예상 로스터" : "";
   document.title = sub ? `${sub} · 2027 KBO 스토브리그` : "2027 KBO 스토브리그";
 }
 
