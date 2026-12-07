@@ -545,6 +545,7 @@ function rbPool(d, extra) {
   const drafts = items(d).filter(it => it.cat === "draft" && it.dir !== "out");
   const bad = n => /\d+\s*명/.test(n);
   const outs = new Set(its.filter(it => it.dir === "out" && !bad(it.name)).map(it => it.name.replace(/\s*\(.*?\)\s*$/, "")));
+  [...outs].forEach(n => { if (/\s/.test(n)) n.split(/\s+/).forEach(t => { if (t.length >= 2) outs.add(t); }); });
   const news = new Set(its.filter(it => it.dir === "in").map(it => it.name));
   (d.poolExclude || []).forEach(n => outs.add(n));
   const keep = new Set(its.filter(it => it.dir !== "out").map(it => it.name));
