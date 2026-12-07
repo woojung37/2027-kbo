@@ -192,6 +192,7 @@ table.board { width: 100%; border-collapse: collapse; min-width: 760px; font-siz
 .rb-spot select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 13px; padding: 5px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .rb select.warn { border-color: var(--minus); }
 .rb-pos { font-family: var(--f-num); font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); text-align: center; }
+.rb-n { font: inherit; font-size: 12px; padding: 2px 8px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; }
 .rb-x { font: inherit; font-size: 12px; line-height: 1; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--minus); cursor: pointer; }
 .rb-x:hover { border-color: var(--minus); }
 .rb-spot .rb-x { position: absolute; top: -2px; right: -2px; width: 18px; height: 18px; font-size: 11px; }
@@ -572,6 +573,8 @@ function rbPool(d, extra) {
   (extra || []).forEach(n => add(n, ""));
   return { list: [...map.values()], outs, news };
 }
+const rbN = (cur, g) => g === "rotation" ? 5 : (cur[g + "N"] != null ? cur[g + "N"] : RB_PIT[g].length);
+const rbSlotName = (g, i) => RB_PIT[g][i] || (g === "bullpen" ? "불펜" + (i + 1) : "벤치" + i);
 function rbDefault(d) {
   const dp = d.depth || {}, pool = rbPool(d), o = { lineup: {}, rotation: [], bullpen: [], bench: [] };
   const ok = n => n && !pool.outs.has(n);
@@ -618,7 +621,7 @@ function renderRoster(teamId) {
   const unplaced = pool.list.filter(p => !placed.has(p.name));
   const poolSel = { ...pool, list: pool.list.filter(p => placed.has(p.name)) };
   const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-pos">${k}</span>${rbSelect(poolSel, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}${(cur.lineup || {})[k] ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="${k}" title="이 선수 빼기">×</button>` : ""}</div>`;
-  const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${RB_PIT[g].map((p, i) =>
+  const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${Array.from({ length: rbN(cur, g) }, (_, i) => rbSlotName(g, i)).map((p, i) =>
     `<div class="rb-row ${(cur[g] || [])[i] ? "has-x" : ""}"><span class="p">${p}</span>${rbSelect(poolSel, p, g, i, (cur[g] || [])[i] || "", g !== "bench")}${(cur[g] || [])[i] ? `<button type="button" class="rb-x" data-rb-rm="${g}" data-i="${i}" title="이 선수 빼기">×</button>` : ""}</div>`).join("")}</div>`;
   return `<section class="rb">
     <div class="section-title"><h2 style="font-size:18px">2027 예상 로스터 짜기</h2><p>${esc(team.name)} · 내 예상은 이 브라우저에만 저장돼요</p></div>
@@ -627,7 +630,7 @@ function renderRoster(teamId) {
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
         <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(poolSel, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}${(cur.lineup || {}).DH ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="DH" title="이 선수 빼기">×</button>` : ""}</div></div>
       <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}${pitchers("bench")}</div></div>
-      <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 9 + 야수 14)</span></p>
+      <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 ${rbN(cur, "bullpen")} + 야수 ${9 + rbN(cur, "bench")})</span> <button type="button" class="rb-n" data-rb-n="bullpen" data-d="1">불펜 +</button><button type="button" class="rb-n" data-rb-n="bullpen" data-d="-1">불펜 −</button><button type="button" class="rb-n" data-rb-n="bench" data-d="1">야수 +</button><button type="button" class="rb-n" data-rb-n="bench" data-d="-1">야수 −</button></p>
       <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 위 칸에서는 지금 엔트리에 있는 선수끼리만 자리를 바꿀 수 있어요. 새로 넣으려면 아래 선수 칩을 누르세요.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="rb-share">공유 링크 복사</button><button id="rb-reset">초기화</button></div></div>
     <section class="depth"><h3>아직 자리가 없는 선수 <span style="font-size:12px;font-weight:400;color:var(--muted)">· 눌러서 로스터에 넣기 (28명까지)</span></h3>
@@ -668,14 +671,24 @@ document.addEventListener("click", e => {
   let done = false;
   if (pos.has("P")) {
     const order = pos.has("SP") && !pos.has("RP") ? ["rotation", "bullpen"] : ["bullpen", "rotation"];
-    for (const g of order) { const i = freeIn(cur[g], RB_PIT[g].length); if (i >= 0) { cur[g][i] = name; done = true; break; } }
+    for (const g of order) { const i = freeIn(cur[g], rbN(cur, g)); if (i >= 0) { cur[g][i] = name; done = true; break; } }
   } else {
     const k = [...pos].find(t => RB_FIELD.some(f => f[0] === t) && !cur.lineup[t]);
     if (k) { cur.lineup[k] = name; done = true; }
     else if (!cur.lineup.DH) { cur.lineup.DH = name; done = true; }
-    else { const i = freeIn(cur.bench, RB_PIT.bench.length); if (i >= 0) { cur.bench[i] = name; done = true; } }
+    else { const i = freeIn(cur.bench, rbN(cur, "bench")); if (i >= 0) { cur.bench[i] = name; done = true; } }
   }
   if (!done) { alert(total >= 28 ? "1군 엔트리 28명이 가득 찼어요. 위 칸에서 한 명을 빼거나 바꿔주세요." : "맞는 빈칸이 없어요. 위 칸에서 직접 골라주세요."); return; }
+  rbSave(id, cur); rbClearShared(id); render();
+});
+document.addEventListener("click", e => {
+  const n = e.target.closest("[data-rb-n]"); if (!n) return;
+  const id = state.rbTeam, d = state.teams[id] || {}, cur = rbCur(id, d), g = n.dataset.rbN, dv = +n.dataset.d;
+  const nb = rbN(cur, "bullpen"), nn = rbN(cur, "bench");
+  if (dv > 0 && 5 + nb + 9 + nn >= 28) { alert("28명을 넘길 수 없어요. 다른 쪽을 줄여주세요."); return; }
+  const cnt = g === "bullpen" ? nb : nn;
+  if (cnt + dv < 0) return;
+  cur[g + "N"] = cnt + dv; cur[g] = (cur[g] || []).slice(0, cnt + dv);
   rbSave(id, cur); rbClearShared(id); render();
 });
 document.addEventListener("click", e => {
