@@ -501,8 +501,8 @@ const RB_FIELD = [
   ["3B", 19, 62], ["1B", 81, 62],
   ["C", 50, 86],
 ];
-const RB_PIT = { rotation: ["SP1","SP2","SP3","SP4","SP5"], bullpen: ["마무리","필승1","필승2"] };
-const RB_LABEL = { rotation: "선발 로테이션", bullpen: "불펜" };
+const RB_PIT = { rotation: ["SP1","SP2","SP3","SP4","SP5"], bullpen: ["마무리","필승1","필승2","셋업1","셋업2","중간1","중간2","롱릴리프","추격조"], bench: ["백업 C","벤치1","벤치2","벤치3","벤치4"] };
+const RB_LABEL = { rotation: "선발 로테이션", bullpen: "불펜", bench: "야수 벤치" };
 function rbPos(p) {
   p = String(p || "");
   const r = new Set();
@@ -559,7 +559,7 @@ function rbPool(d, extra) {
   return { list: [...map.values()], outs, news };
 }
 function rbDefault(d) {
-  const dp = d.depth || {}, pool = rbPool(d), o = { lineup: {}, rotation: [], bullpen: [] };
+  const dp = d.depth || {}, pool = rbPool(d), o = { lineup: {}, rotation: [], bullpen: [], bench: [] };
   const ok = n => n && !pool.outs.has(n);
   const used = new Set();
   const seeded = (d.pool || []).map(x => x[0]).filter(n => ok(n));
@@ -569,6 +569,7 @@ function rbDefault(d) {
   keys.forEach(k => { o.lineup[k] = fromPool(k); });
   o.rotation = RB_PIT.rotation.map(() => fromPool("SP"));
   o.bullpen = RB_PIT.bullpen.map(() => fromPool("RP"));
+  o.bench = RB_PIT.bench.map(() => "");
   const take = n => { if (ok(n) && !used.has(n)) { used.add(n); return n; } return ""; };
   keys.forEach(k => { if (!o.lineup[k]) { const m = (dp.lineup || []).find(x => x.pos === k); o.lineup[k] = m ? take(m.name) : ""; } });
   o.rotation = o.rotation.map((n, i) => n || take(((dp.rotation || [])[i] || {}).name));
@@ -577,17 +578,18 @@ function rbDefault(d) {
   keys.forEach(k => { if (!o.lineup[k]) o.lineup[k] = fill(k, true); });
   o.rotation = o.rotation.map(n => n || fill("SP") || fill("P"));
   o.bullpen = o.bullpen.map(n => n || fill("RP") || fill("P"));
+  o.bench = o.bench.map((n, i) => n || (i === 0 ? fill("C", true) : "") || fill("DH"));
   return o;
 }
 function rbSelect(pool, slotKey, g, idx, val, isP) {
-  const fit = pool.list.filter(p => isP ? p.pos.has("P") : (slotKey === "DH" ? !p.pos.has("P") : p.pos.has(slotKey)));
+  const fit = pool.list.filter(p => isP ? p.pos.has("P") : (slotKey === "DH" || g === "bench" ? !p.pos.has("P") : p.pos.has(slotKey)));
   const fitN = new Set(fit.map(p => p.name));
   const rest = pool.list.filter(p => !fitN.has(p.name) && (isP ? true : !p.pos.has("P") || p.pos.size === 0));
   const opt = p => `<option value="${esc(p.name)}" ${p.name === val ? "selected" : ""}>${esc(p.name)}${pool.news.has(p.name) ? " ★" : ""}${p.unv ? " ?" : ""}${p.rookie ? " (신인)" : ""}</option>`;
   const stray = val && !pool.list.some(p => p.name === val) ? `<option value="${esc(val)}" selected>${esc(val)} (이탈/미등록)</option>` : "";
   return `<select data-g="${g}" data-k="${esc(slotKey)}" data-i="${idx}" class="${stray ? "warn" : ""}">
     <option value="">— 비어 있음 —</option>${stray}
-    ${fit.length ? `<optgroup label="${isP ? "투수" : slotKey + " 가능"}">${fit.map(opt).join("")}</optgroup>` : ""}
+    ${fit.length ? `<optgroup label="${isP ? "투수" : g === "bench" ? "야수" : slotKey + " 가능"}">${fit.map(opt).join("")}</optgroup>` : ""}
     ${rest.length ? `<optgroup label="그 외 선수">${rest.map(opt).join("")}</optgroup>` : ""}
     <option value="__custom">직접 입력…</option></select>`;
 }
@@ -597,17 +599,18 @@ function renderRoster(teamId) {
   const cur0 = rbLoad(team.id) || rbDefault(d);
   const pool = rbPool(d, cur0.extra);
   const cur = cur0;
-  const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || []).filter(Boolean));
+  const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || [], cur.bench || []).filter(Boolean));
   const unplaced = pool.list.filter(p => !placed.has(p.name));
   const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-pos">${k}</span>${rbSelect(pool, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}</div>`;
   const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${RB_PIT[g].map((p, i) =>
-    `<div class="rb-row"><span class="p">${p}</span>${rbSelect(pool, p, g, i, (cur[g] || [])[i] || "", true)}</div>`).join("")}</div>`;
+    `<div class="rb-row"><span class="p">${p}</span>${rbSelect(pool, p, g, i, (cur[g] || [])[i] || "", g !== "bench")}</div>`).join("")}</div>`;
   return `<section class="rb">
     <div class="section-title"><h2 style="font-size:18px">2027 예상 로스터 짜기</h2><p>${esc(team.name)} · 내 예상은 이 브라우저에만 저장돼요</p></div>
     <div class="depth"><div class="rb-wrap">
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
         <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(pool, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}</div></div>
-      <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}</div></div>
+      <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}${pitchers("bench")}</div></div>
+      <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 9 + 야수 14)</span></p>
       <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 칸마다 해당 포지션이 가능한 선수가 위에 떠요. 목록에 없으면 「직접 입력」을 쓰세요.</p>
       <div><button id="rb-reset">초기화</button></div></div>
     <section class="depth"><h3>아직 자리가 없는 선수</h3>
@@ -626,7 +629,7 @@ document.addEventListener("change", e => {
     v = (prompt("선수 이름을 입력하세요") || "").trim();
     if (v) cur.extra = [...new Set([...(cur.extra || []), v])];
   }
-  if (el.dataset.g === "lineup") cur.lineup[el.dataset.k] = v; else cur[el.dataset.g][+el.dataset.i] = v;
+  if (el.dataset.g === "lineup") cur.lineup[el.dataset.k] = v; else { cur[el.dataset.g] = cur[el.dataset.g] || []; cur[el.dataset.g][+el.dataset.i] = v; }
   rbSave(id, cur);
   render();
 });
