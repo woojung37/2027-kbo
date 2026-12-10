@@ -1630,6 +1630,18 @@
           "source": "스포츠경향·마이데일리(구단 발표)",
           "url": "https://sports.khan.co.kr/article/202612081107013",
           "impact": 1
+        },
+        {
+          "cat": "fa",
+          "dir": "in",
+          "name": "홍창기",
+          "pos": "외야수",
+          "detail": "FA 이적. 4년 총액 100억(계약금 40억·연봉 40억·인센티브 20억). 2026 128경기 타율 .239 33타점 OPS .659, 통산 894경기 타율 .301·출루율 .421, 출루율 1위 3회. KIA가 12/10 구단 발표(심재학 단장 \"테이블세터 출루율 보강\"). 보상: A등급(KBO 공시 기준, 2026 연봉 5억2천): LG에 연봉 200%(약 10.4억)+보호 20인 외 보상선수 1명 또는 연봉 300%(약 15.6억). 어느 쪽을 택할지는 미공개",
+          "status": "확정",
+          "date": "2026-12-10",
+          "source": "스포탈코리아·뉴시스(KIA 공식 발표)",
+          "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553772932",
+          "impact": 3
         }
       ],
       "roster": {
@@ -1670,15 +1682,6 @@
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020497"
         },
         {
-          "cat": "fa",
-          "dir": "in",
-          "name": "홍창기·전병우 (외부 FA 후보)",
-          "text": "KIA가 내부 FA(김태군·김호령) 잔류와 2번 타자·3루 보강용 외부 FA 영입을 함께 노린다는 분석 보도. 구단 발표 없음",
-          "date": "2026-11-18",
-          "source": "엑스포츠뉴스 김근한",
-          "url": "https://www.xportsnews.com/article/2220517"
-        },
-        {
           "cat": "foreign",
           "dir": "stay",
           "name": "기존 외국인 네일·올러·카스트로 (재계약 여부)",
@@ -1688,7 +1691,7 @@
           "url": "https://www.xportsnews.com/article/2224251"
         }
       ],
-      "updatedAt": "2026-12-08",
+      "updatedAt": "2026-12-10",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -1826,6 +1829,10 @@
         [
           "성영탁",
           "RP"
+        ],
+        [
+          "홍창기",
+          "RF"
         ]
       ],
       "poolNote": "기억 기반 초안(2025~26 기준)이라 미확인. 기사로 확인되면 정리해요.",
@@ -2448,6 +2455,18 @@
           "source": "마이데일리(구단 공식 발표)",
           "url": "https://www.mydaily.co.kr/page/view/2026120714112309865",
           "impact": 3
+        },
+        {
+          "cat": "fa",
+          "dir": "out",
+          "name": "홍창기",
+          "pos": "외야수",
+          "detail": "FA 이적(KIA). 4년 총액 100억. 2023·2024 타율 .332·.336, 우익수 수비상 2회. 보상: A등급(KBO 공시 기준, 2026 연봉 5억2천): LG에 연봉 200%(약 10.4억)+보호 20인 외 보상선수 1명 또는 연봉 300%(약 15.6억). 어느 쪽을 택할지는 미공개",
+          "status": "확정",
+          "date": "2026-12-10",
+          "source": "스포탈코리아·뉴시스(KIA 공식 발표)",
+          "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553773646",
+          "impact": 3
         }
       ],
       "roster": {
@@ -2471,14 +2490,14 @@
         {
           "cat": "fa",
           "dir": "stay",
-          "name": "홍창기·박동원 (LG FA)",
-          "text": "LG가 11/19 두 선수와 면담, 금액 제시 전. OSEN 12/7: 홍창기에 두산이 관심을 인정(두산 측 입장), KIA도 거론, NC 참전 가능성. 아직 계약 발표 없음",
-          "date": "2026-12-07",
+          "name": "박동원 (포수, LG FA)",
+          "text": "홍창기는 12/10 KIA행 확정(items 참고). 박동원은 LG 면담 후 계약 발표 없음, 협상 중",
+          "date": "2026-12-10",
           "source": "OSEN",
           "url": "https://osen.co.kr/article/G1112920131"
         }
       ],
-      "updatedAt": "2026-12-07",
+      "updatedAt": "2026-12-10",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -3047,7 +3066,8 @@
         "리오스",
         "치리노스",
         "웰스",
-        "라클란 웰스"
+        "라클란 웰스",
+        "홍창기"
       ],
       "militaryHold": [
         "김동현",
@@ -8330,9 +8350,12 @@
         "team": "lg",
         "pos": "외야수",
         "grade": "A",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "status": "이적",
+        "source": "스포탈코리아(KIA 공식 발표 12/10)",
+        "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553772932",
+        "newTeam": "KIA",
+        "contract": "4년 총액 100억(계약금 40억·연봉 40억·인센 20억)",
+        "comp": "보상: A등급(KBO 공시 기준, 2026 연봉 5억2천): LG에 연봉 200%(약 10.4억)+보호 20인 외 보상선수 1명 또는 연봉 300%(약 15.6억). 어느 쪽을 택할지는 미공개"
       },
       {
         "name": "양의지",
