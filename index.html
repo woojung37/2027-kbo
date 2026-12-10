@@ -192,6 +192,15 @@ table.board { width: 100%; border-collapse: collapse; min-width: 760px; font-siz
 .rb-spot select { width: 100%; min-width: 0; box-sizing: border-box; font: inherit; font-size: 13px; padding: 5px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .rb select.warn { border-color: var(--minus); }
 .rb-pos { font-family: var(--f-num); font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6); text-align: center; }
+.rb-order { display: grid; gap: 4px; margin-top: 4px; }
+.rb-ord { display: grid; grid-template-columns: 26px 38px minmax(0, 1fr) 30px 30px; gap: 6px; align-items: center; padding: 4px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.rb-ord .no { font-family: var(--f-num); font-weight: 700; text-align: center; }
+.rb-ord .ps { font-family: var(--f-num); font-size: 12px; color: var(--muted); }
+.rb-ord .nm { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rb-ord .nm.empty { color: var(--muted); font-weight: 400; }
+.rb-ord button { font: inherit; font-size: 12px; height: 26px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; }
+.rb-ord button:disabled { opacity: .35; cursor: default; }
+.rb-no { position: absolute; left: -2px; top: -2px; z-index: 1; min-width: 18px; height: 18px; border-radius: 9px; background: #fff; color: #0f1b2d; font-family: var(--f-num); font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
 .rb-n { font: inherit; font-size: 12px; padding: 2px 8px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: inherit; cursor: pointer; }
 .rb-x { font: inherit; font-size: 12px; line-height: 1; width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--minus); cursor: pointer; }
 .rb-x:hover { border-color: var(--minus); }
@@ -529,6 +538,13 @@ function rbPos(p) {
   if (/지명|DH|타자/.test(p)) r.add("DH");
   return r;
 }
+const RB_ORDER0 = ["CF", "LF", "RF", "SS", "3B", "1B", "2B", "DH", "C"];
+function rbOrder(cur) {
+  const seen = new Set(), o = [];
+  (cur.order || []).concat(RB_ORDER0).forEach(k => { if (RB_ORDER0.includes(k) && !seen.has(k)) { seen.add(k); o.push(k); } });
+  return o;
+}
+const RB_POSKO = { C: "포수", "1B": "1루", "2B": "2루", "3B": "3루", SS: "유격", LF: "좌익", CF: "중견", RF: "우익", DH: "지명" };
 const rbKey = id => "rb2027:" + id;
 function rbLoad(id) { try { return JSON.parse(localStorage.getItem(rbKey(id)) || "null"); } catch (e) { return null; } }
 function rbSave(id, v) {
@@ -550,8 +566,8 @@ function rbDrawImage(team, d, cur) {
   x.fillStyle = "#9fb3c8"; x.font = "15px sans-serif"; x.fillText("1군 엔트리 " + [].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || [], cur.bench || []).filter(Boolean).length + "/28 · woojung37.github.io/2027-kbo", pad, 84);
   const nm = n => (n || "—") + (pool.news.has(n) ? " ★" : "");
   let y = top;
-  x.fillStyle = "#6ee7a8"; x.font = "bold 16px sans-serif"; x.fillText("라인업", pad, y - 34); x.fillText("투수진", W / 2 - 20, y - 34);
-  L.forEach((k, i) => { x.fillStyle = "#9fb3c8"; x.font = "14px sans-serif"; x.fillText(pos(k), pad, y + i * lh); x.fillStyle = "#fff"; x.font = "bold 18px sans-serif"; x.fillText(nm((cur.lineup || {})[k]), pad + 56, y + i * lh); });
+  x.fillStyle = "#6ee7a8"; x.font = "bold 16px sans-serif"; x.fillText("타순", pad, y - 34); x.fillText("투수진", W / 2 - 20, y - 34);
+  rbOrder(cur).forEach((k, i) => { x.fillStyle = "#6ee7a8"; x.font = "bold 16px sans-serif"; x.fillText(String(i + 1), pad, y + i * lh); x.fillStyle = "#9fb3c8"; x.font = "14px sans-serif"; x.fillText(pos(k), pad + 24, y + i * lh); x.fillStyle = "#fff"; x.font = "bold 18px sans-serif"; x.fillText(nm((cur.lineup || {})[k]), pad + 74, y + i * lh); });
   const P = [];
   (cur.rotation || []).forEach((n, i) => P.push(["선발" + (i + 1), n]));
   Array.from({ length: rbN(cur, "bullpen") }, (_, i) => P.push([rbSlotName("bullpen", i), (cur.bullpen || [])[i]]));
@@ -650,7 +666,8 @@ function renderRoster(teamId) {
   const placed = new Set([].concat(Object.values(cur.lineup || {}), cur.rotation || [], cur.bullpen || [], cur.bench || []).filter(Boolean));
   const unplaced = pool.list.filter(p => !placed.has(p.name));
   const poolSel = { ...pool, list: pool.list.filter(p => placed.has(p.name)) };
-  const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-pos">${k}</span>${rbSelect(poolSel, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}${(cur.lineup || {})[k] ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="${k}" title="이 선수 빼기">×</button>` : ""}</div>`;
+  const ord = rbOrder(cur), noOf = k => ord.indexOf(k) + 1;
+  const spot = ([k, x, y]) => `<div class="rb-spot" style="left:${x}%;top:${y}%"><span class="rb-no" title="타순">${noOf(k)}</span><span class="rb-pos">${k}</span>${rbSelect(poolSel, k, "lineup", 0, (cur.lineup || {})[k] || "", false)}${(cur.lineup || {})[k] ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="${k}" title="이 선수 빼기">×</button>` : ""}</div>`;
   const pitchers = g => `<div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px">${RB_LABEL[g]}</div>${Array.from({ length: rbN(cur, g) }, (_, i) => rbSlotName(g, i)).map((p, i) =>
     `<div class="rb-row ${(cur[g] || [])[i] ? "has-x" : ""}"><span class="p">${p}</span>${rbSelect(poolSel, p, g, i, (cur[g] || [])[i] || "", g !== "bench")}${(cur[g] || [])[i] ? `<button type="button" class="rb-x" data-rb-rm="${g}" data-i="${i}" title="이 선수 빼기">×</button>` : ""}</div>`).join("")}</div>`;
   return `<section class="rb">
@@ -658,8 +675,10 @@ function renderRoster(teamId) {
     ${isShared ? `<div class="depth" style="border-color:var(--plus)"><b>공유받은 로스터를 보고 있어요.</b> <button id="rb-keep">내 로스터로 저장</button> <button id="rb-mine">내 로스터 보기</button></div>` : ""}
     <div class="depth"><div class="rb-wrap">
       <div class="rb-field"><div class="rb-diamond"></div>${RB_FIELD.map(spot).join("")}
-        <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-pos">DH</span>${rbSelect(poolSel, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}${(cur.lineup || {}).DH ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="DH" title="이 선수 빼기">×</button>` : ""}</div></div>
+        <div class="rb-spot rb-dh" style="left:84%;top:90%"><span class="rb-no" title="타순">${noOf("DH")}</span><span class="rb-pos">DH</span>${rbSelect(poolSel, "DH", "lineup", 0, (cur.lineup || {}).DH || "", false)}${(cur.lineup || {}).DH ? `<button type="button" class="rb-x" data-rb-rm="lineup" data-k="DH" title="이 선수 빼기">×</button>` : ""}</div></div>
       <div class="rb-pit">${pitchers("rotation")}${pitchers("bullpen")}${pitchers("bench")}</div></div>
+      <div><div class="lbl" style="font-size:12px;font-weight:600;color:var(--muted)">타순 · ▲▼로 순서를 바꿔요</div>
+        <div class="rb-order">${ord.map((k, i) => { const nmv = (cur.lineup || {})[k]; return `<div class="rb-ord"><span class="no">${i + 1}</span><span class="ps">${RB_POSKO[k]}</span><span class="nm ${nmv ? "" : "empty"}">${nmv ? esc(nmv) + (pool.news.has(nmv) ? " ★" : "") : "비어 있음"}</span><button type="button" data-rb-ord="${k}" data-d="-1" title="위로" ${i === 0 ? "disabled" : ""}>▲</button><button type="button" data-rb-ord="${k}" data-d="1" title="아래로" ${i === ord.length - 1 ? "disabled" : ""}>▼</button></div>`; }).join("")}</div></div>
       <p style="font-size:13px;font-weight:600;margin:0">1군 엔트리 ${placed.size}/28명 <span style="font-weight:400;color:var(--muted)">(선발 5 + 불펜 ${rbN(cur, "bullpen")} + 야수 ${9 + rbN(cur, "bench")})</span> <button type="button" class="rb-n" data-rb-n="bullpen" data-d="1">불펜 +</button><button type="button" class="rb-n" data-rb-n="bullpen" data-d="-1">불펜 −</button><button type="button" class="rb-n" data-rb-n="bench" data-d="1">야수 +</button><button type="button" class="rb-n" data-rb-n="bench" data-d="-1">야수 −</button></p>
       <p style="font-size:12px;color:var(--muted);margin:0">★ 새로 영입한 선수 · ? 기사로 확인 전인 선수(기억 기반 초안${d.poolNote ? "" : ""}) · 위 칸에서는 지금 엔트리에 있는 선수끼리만 자리를 바꿀 수 있어요. 새로 넣으려면 아래 선수 칩을 누르세요.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="rb-undo" ${(state.rbHist && state.rbHist[team.id] && state.rbHist[team.id].length) ? "" : "disabled"}>되돌리기</button><button id="rb-img">이미지로 저장</button><button id="rb-share">공유 링크 복사</button><button id="rb-reset">초기화</button></div></div>
@@ -719,6 +738,14 @@ document.addEventListener("click", e => {
   const cnt = g === "bullpen" ? nb : nn;
   if (cnt + dv < 0) return;
   cur[g + "N"] = cnt + dv; cur[g] = (cur[g] || []).slice(0, cnt + dv);
+  rbSave(id, cur); rbClearShared(id); render();
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-rb-ord]"); if (!b) return;
+  const id = state.rbTeam, d = state.teams[id] || {}, cur = rbCur(id, d), o = rbOrder(cur);
+  const i = o.indexOf(b.dataset.rbOrd), j = i + (+b.dataset.d);
+  if (i < 0 || j < 0 || j >= o.length) return;
+  [o[i], o[j]] = [o[j], o[i]]; cur.order = o;
   rbSave(id, cur); rbClearShared(id); render();
 });
 document.addEventListener("click", e => {
