@@ -1647,6 +1647,18 @@
           "source": "스포탈코리아·뉴시스(KIA 공식 발표)",
           "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553772932",
           "impact": 3
+        },
+        {
+          "cat": "coach",
+          "dir": "out",
+          "name": "이해창 배터리코치",
+          "pos": "1군 배터리코치",
+          "detail": "2025년 8월부터 KIA 1군 배터리코치였으나 12/10 키움 잔류군 야수코치로 이동(키움 발표). KIA 측 별도 발표는 확인 못 함",
+          "status": "확정",
+          "date": "2026-12-10",
+          "source": "마이데일리(키움 공식 발표)",
+          "url": "https://www.mydaily.co.kr/page/view/2026121014160765003",
+          "impact": 1
         }
       ],
       "roster": {
@@ -7645,6 +7657,18 @@
           "source": "스타뉴스",
           "url": "https://www.starnewskorea.com/sports/2026/12/01/2026120114091564872",
           "impact": 1
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "이해창 코치",
+          "pos": "잔류군 야수코치",
+          "detail": "히어로즈 2010~14년 선수 출신, KT·한화를 거쳐 2022년 은퇴. 2023년 KIA 퓨처스 배터리코치로 시작해 2025년 8월부터 KIA 1군 배터리코치. 12/10 구단 발표(잔류군 젊은 야수 육성 기대)",
+          "status": "확정",
+          "date": "2026-12-10",
+          "source": "마이데일리(키움 공식 발표)",
+          "url": "https://www.mydaily.co.kr/page/view/2026121014160765003",
+          "impact": 1
         }
       ],
       "roster": {
@@ -7658,7 +7682,7 @@
         "notes": []
       },
       "rumors": [],
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-10",
       "outlook": {},
       "depth": {
         "basis": "2026년 6월 12일 한화전 선발 라인업 기준 (마이데일리, 시즌 중반)",
