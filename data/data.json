@@ -171,6 +171,18 @@
           "source": "스포츠경향",
           "url": "https://sports.khan.co.kr/article/202612061654003",
           "impact": 2
+        },
+        {
+          "cat": "fa",
+          "dir": "stay",
+          "name": "김상수",
+          "pos": "내야수",
+          "detail": "내부 FA 재계약 공식 발표, 2+1년 최대 18억(계약금 6·연봉 9·인센 3, 1년 옵션 최대 5억). 36세, 2026 131경기 .282 출루율 .378. KT 내부 FA 6명 중 첫 계약",
+          "date": "2026-12-14",
+          "status": "확정",
+          "source": "일간스포츠",
+          "url": "https://isplus.com/article/view/isp202612140032",
+          "impact": 2
         }
       ],
       "roster": {
@@ -206,7 +218,7 @@
           "url": "https://www.xportsnews.com/article/2220498"
         }
       ],
-      "updatedAt": "2026-12-07",
+      "updatedAt": "2026-12-14",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (재경일보 10/12)",
@@ -7748,6 +7760,18 @@
           "source": "마이데일리(키움 공식 발표)",
           "url": "https://www.mydaily.co.kr/page/view/2026121014160765003",
           "impact": 1
+        },
+        {
+          "cat": "fa",
+          "dir": "in",
+          "name": "함덕주",
+          "pos": "투수(좌)",
+          "detail": "FA(전 LG, 옵트아웃) 2년 최대 12억 공식 발표. 보상 없음. 2026 LG 37경기 ERA 6.19, 통산 480경기 60세이브 59홀드. 키움 외부 투수 영입은 4년 만",
+          "date": "2026-12-14",
+          "status": "확정",
+          "source": "일간스포츠",
+          "url": "https://isplus.com/article/view/isp202612140050",
+          "impact": 2
         }
       ],
       "roster": {
@@ -7761,7 +7785,7 @@
         "notes": []
       },
       "rumors": [],
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-14",
       "outlook": {},
       "depth": {
         "basis": "2026년 6월 12일 한화전 선발 라인업 기준 (마이데일리, 시즌 중반)",
@@ -8346,9 +8370,11 @@
         "team": "kt",
         "pos": "내야수",
         "grade": "C",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "status": "잔류",
+        "source": "일간스포츠",
+        "url": "https://isplus.com/article/view/isp202612140032",
+        "newTeam": "KT",
+        "contract": "2+1년 최대 18억"
       },
       {
         "name": "오윤석",
@@ -8623,6 +8649,18 @@
         "status": "미신청",
         "source": "KBO 승인 공시(이투데이 11/16)",
         "url": "https://www.etoday.co.kr/news/view/2648616"
+      },
+      {
+        "name": "함덕주",
+        "team": "lg",
+        "pos": "투수",
+        "grade": "-",
+        "status": "이적",
+        "newTeam": "키움",
+        "contract": "2년 최대 12억",
+        "comp": "옵트아웃으로 보상 없음",
+        "source": "일간스포츠",
+        "url": "https://isplus.com/article/view/isp202612140050"
       }
     ]
   },
