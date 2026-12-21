@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16",
+  "lastUpdated": "2026-12-21",
   "teams": {
     "kt": {
       "season2026": "2026 정규시즌 1위 (90승 5무 49패) · 한국시리즈 삼성에 1승 4패 준우승",
@@ -928,14 +928,61 @@
           "source": "스타뉴스",
           "url": "https://www.starnewskorea.com/sports/2026/12/11/2026121118182850900",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "브라이언 마타",
+          "pos": "투수(우)",
+          "detail": "NPB 요미우리 출신 신규 영입 공식 발표(12/18), 총액 90만 달러(계약금 10·연봉 65·인센 15). 160km대 강속구, 1999년생 베네수엘라. 페덱 공백 메움",
+          "date": "2026-12-18",
+          "source": "일간스포츠",
+          "url": "https://isplus.com/article/view/isp202612180076",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "foreign",
+          "dir": "stay",
+          "name": "아리엘 후라도",
+          "pos": "투수",
+          "detail": "재계약(12/17 발표), 보장 160만+인센 10만, 최대 170만 달러. 2026 9승3패 ERA 3.54, 포스트시즌 MVP급 호투",
+          "date": "2026-12-17",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121711085240211",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "foreign",
+          "dir": "stay",
+          "name": "르윈 디아즈",
+          "pos": "1루수·타자",
+          "detail": "재계약(12/17 발표), 보장 140만 달러(전년 160만 대비 하락). 2025 골든글러브 1루수",
+          "date": "2026-12-17",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121711085240211",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "exit",
+          "dir": "out",
+          "name": "백정현",
+          "pos": "투수",
+          "detail": "20년 삼성 원클럽맨, 현역 은퇴 후 지도자 전환(본인 SNS 12/18). 2021 FA 4년 최대 38억",
+          "date": "2026-12-19",
+          "source": "스포탈코리아",
+          "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553797903",
+          "impact": 1,
+          "status": "확정"
         }
       ],
       "roster": {
         "foreign": [
-          "아리엘 후라도 (투수)",
-          "크리스 페덱 (투수) · 시즌 중 합류",
-          "르윈 디아즈 (1루수·타자)",
-          "미야지 유라 (아시아쿼터 투수) · 2027 구성 제외(AQ는 오러클린)",
+          "아리엘 후라도 (투수) · 재계약 최대 170만 달러",
+          "브라이언 마타 (투수) · 신규 90만 달러",
+          "르윈 디아즈 (1루수·타자) · 재계약 보장 140만 달러",
           "잭 오러클린 (아시아쿼터 좌완투수) · 신규 20만 달러"
         ],
         "fa": [
@@ -961,7 +1008,7 @@
           "url": "https://www.xportsnews.com/article/2220534"
         }
       ],
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -1719,6 +1766,30 @@
           "source": "마이데일리",
           "url": "https://www.mydaily.co.kr/page/view/2026121114064383849",
           "impact": 3
+        },
+        {
+          "cat": "fa",
+          "dir": "out",
+          "name": "김호령",
+          "pos": "외야수(중견수)",
+          "detail": "FA 잔류 협상이 이어졌으나 12/20 키움과 4년 55억 계약(C등급, 보상선수 없음). 이범호 감독에게 이적 통화로 알림",
+          "date": "2026-12-20",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122019053130613",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "dir": "out",
+          "detail": "홍창기 FA 영입 보상으로 LG가 지명(보상금 10억 4천 별도). 김도영 뒤 3루 백업",
+          "cat": "trade",
+          "name": "박민",
+          "pos": "내야수",
+          "date": "2026-12-18",
+          "source": "일간스포츠",
+          "url": "https://isplus.com/article/view/isp202612180057",
+          "impact": 1,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -1759,7 +1830,7 @@
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020497"
         }
       ],
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -1808,7 +1879,8 @@
           {
             "pos": "CF",
             "name": "김호령",
-            "note": "FA 예정"
+            "note": "12/20 키움 이적",
+            "status": "out"
           }
         ],
         "rotation": [
@@ -2328,7 +2400,8 @@
         "윤도현",
         "제리드 데일",
         "아데를린",
-        "시라카와"
+        "시라카와",
+        "김호령"
       ],
       "militaryHold": [
         "김정엽",
@@ -2545,6 +2618,18 @@
           "source": "스포탈코리아·뉴시스(KIA 공식 발표)",
           "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553773646",
           "impact": 3
+        },
+        {
+          "dir": "in",
+          "detail": "홍창기 FA 이적 보상선수(KIA 보호 20인 외, 공식 발표 12/18). 2001년생 우투우타 내야수, 2020 2차 1R 6순위, 통산 200여 경기 .198. LG는 보상금 10억 4천도 받음",
+          "cat": "trade",
+          "name": "박민",
+          "pos": "내야수",
+          "date": "2026-12-18",
+          "source": "일간스포츠",
+          "url": "https://isplus.com/article/view/isp202612180057",
+          "impact": 1,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -2575,7 +2660,7 @@
           "url": "https://osen.co.kr/article/G1112920131"
         }
       ],
-      "updatedAt": "2026-12-10",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -3348,6 +3433,18 @@
           "source": "OSEN",
           "url": "https://osen.co.kr/article/G1112920107",
           "impact": 1
+        },
+        {
+          "cat": "fa",
+          "dir": "stay",
+          "name": "정수빈",
+          "pos": "외야수",
+          "detail": "내부 FA 재계약 공식 발표(12/18), 4년 총액 44억(계약금 20·연봉 12·인센 12). 2026 142경기 .253 7홈런 20도루",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121814181841915",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -3377,14 +3474,23 @@
         {
           "cat": "fa",
           "dir": "stay",
-          "name": "정수빈·박치국 (내부 FA)",
-          "text": "두산 관계자: 정수빈 측과 다음 주 또 만날 예정. 박치국(87홀드, 구단 최다)은 협상이 쉽지 않을 전망이라는 기자 관측. 외부 FA 영입도 병행 중. 계약 미체결 / 11/28~30 두산 단장 정재훈: \"두 선수 모두 붙잡는다는 건 변함없다\", 협상 더 길어질 수 있음, 미계약",
+          "name": "박치국 (내부 FA)",
+          "text": "정수빈은 12/18 재계약. 박치국은 협상 진행 중(마이데일리 12/15), 계약 소식 없음",
           "date": "2026-11-30",
           "source": "마이데일리",
           "url": "https://www.mydaily.co.kr/page/view/2026113010575501429"
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "타일러 록클리어(1B)·스펜서 비벤스(RHP) 영입설",
+          "text": "록클리어는 영입 임박, 비벤스는 입단설(구단 발표 없음)",
+          "date": "2026-12-17",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121710501965335"
         }
       ],
-      "updatedAt": "2026-12-07",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -4175,12 +4281,12 @@
           "cat": "coach",
           "dir": "in",
           "name": "홍세완 코치",
-          "pos": "1군 타격코치(예상)",
-          "detail": "KIA 2군 타격코치 출신(2024~25 KIA 1군 타격코치). 기사는 영입 확정이라 서술하나 구단 공식 발표는 아직 없고 보직은 '예상'",
-          "status": "유력",
-          "date": "2026-11-19",
-          "source": "SPOTV NEWS",
-          "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020665",
+          "pos": "1군 메인 타격코치",
+          "detail": "KIA 1군 타격코치 출신. 12/18 SSG 2027 코치진 개편에서 메인 타격코치로 공식 발표",
+          "status": "확정",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121817170590677",
           "impact": 2
         },
         {
@@ -4302,6 +4408,30 @@
           "source": "스포츠경향",
           "url": "https://sports.khan.co.kr/article/202612111827003/",
           "impact": 1
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "2027 1군 코치진 개편",
+          "pos": "1군",
+          "detail": "벤치코치 신설 조동화, 투수 총괄 경헌호, 불펜 봉중근(퓨처스에서 승격), 보조 타격 이명기(승격), 메인 수비 조동찬, 3루 작전·주루 윤재국, 1루 김성현, 배터리 세리자와 유지 유임(공식 12/18)",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121817170590677",
+          "impact": 2,
+          "status": "확정"
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "김동호 (퓨처스 메인 투수코치)",
+          "pos": "퓨처스",
+          "detail": "박재상 감독 체제 퓨처스 신규 영입. 최경철도 배터리코치로 새로 합류, 임훈은 퓨처스 메인(타격) 코치",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121817170590677",
+          "impact": 1,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -4336,13 +4466,13 @@
           "cat": "coach",
           "dir": "stay",
           "name": "임훈 코치",
-          "text": "2군으로 내려갈 예정, 타격 보조코치도 바뀔 전망 (같은 기사의 코칭스태프 소폭 개편 보도)",
+          "text": "12/18 공식 발표로 퓨처스 메인 코치(2군) 배치 확인됨 (마이데일리)",
           "date": "2026-11-19",
           "source": "SPOTV NEWS",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020665"
         }
       ],
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 마지막 홈경기 선발 라인업 기준 (머니투데이 10/9)",
@@ -5978,12 +6108,37 @@
           "source": "스포티비뉴스",
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1022957",
           "impact": 3
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "줄리엔",
+          "pos": "내야수(1B·2B)",
+          "detail": "신규 영입 공식 발표(12/18), 총액 100만 달러(계약금 20·연봉 80). 캐나다 출신 스위치히터, MLB 통산 355경기 30홈런, 2026 콜로라도 88경기 .208",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121815322630943",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "알렉산더",
+          "pos": "투수(우)",
+          "detail": "라일리 대체 신규 영입 공식 발표(12/18), 총액 90만 달러(계약금 14·연봉 56·옵션 20). 최고 152km, MLB 통산 40경기 7승6패 5.54",
+          "date": "2026-12-18",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026121810003855226",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "roster": {
         "foreign": [
-          "라일리 (투수)",
-          "도다 나츠키 (아시아쿼터 투수)"
+          "알렉산더 (투수) · 신규 90만 달러",
+          "줄리엔 (내야·타자) · 신규 100만 달러",
+          "도다 나츠키 (아시아쿼터 투수) · 재계약"
         ],
         "fa": [
           "권희동"
@@ -5991,7 +6146,7 @@
         "notes": []
       },
       "rumors": [],
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026년 9월 29일 두산전 선발 라인업 기준 (스타뉴스)",
@@ -7782,6 +7937,18 @@
           "source": "일간스포츠",
           "url": "https://isplus.com/article/view/isp202612140050",
           "impact": 2
+        },
+        {
+          "cat": "fa",
+          "dir": "in",
+          "name": "김호령",
+          "pos": "외야수(중견수)",
+          "detail": "FA(전 KIA, C등급) 4년 총액 55억(계약금 15·연봉 20·옵션 20) 공식 발표(12/20). 2015 2차 10R, 1군 916경기. 키움 4년 만의 외부 FA 야수 영입",
+          "date": "2026-12-20",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122010032538661",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -7795,7 +7962,7 @@
         "notes": []
       },
       "rumors": [],
-      "updatedAt": "2026-12-14",
+      "updatedAt": "2026-12-21",
       "outlook": {},
       "depth": {
         "basis": "2026년 6월 12일 한화전 선발 라인업 기준 (마이데일리, 시즌 중반)",
@@ -8463,9 +8630,12 @@
         "team": "kia",
         "pos": "외야수",
         "grade": "C",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "status": "이적",
+        "source": "마이데일리",
+        "url": "https://www.mydaily.co.kr/page/view/2026122010032538661",
+        "newTeam": "키움",
+        "contract": "4년 최대 55억(계약금 15·연봉 20·옵션 20)",
+        "comp": "C등급: 보상선수 없음(보도)"
       },
       {
         "name": "김태군",
@@ -8499,7 +8669,7 @@
         "url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553772932",
         "newTeam": "KIA",
         "contract": "4년 총액 100억(계약금 40억·연봉 40억·인센 20억)",
-        "comp": "보상: A등급(KBO 공시 기준, 2026 연봉 5억2천): LG에 연봉 200%(약 10.4억)+보호 20인 외 보상선수 1명 또는 연봉 300%(약 15.6억). 어느 쪽을 택할지는 미공개"
+        "comp": "LG가 12/18 보상선수 박민(내야수)을 지명, 보상금 10억 4천(연봉 200%)도 수령"
       },
       {
         "name": "양의지",
@@ -8518,9 +8688,11 @@
         "team": "doosan",
         "pos": "",
         "grade": "B",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "status": "잔류",
+        "source": "마이데일리",
+        "url": "https://www.mydaily.co.kr/page/view/2026121814181841915",
+        "newTeam": "두산",
+        "contract": "4년 최대 44억"
       },
       {
         "name": "박치국",
@@ -8739,6 +8911,11 @@
       "date": "2026-12-11",
       "label": "구자욱 보상선수 결정일",
       "note": "KBO 공시 12/5 기준, 삼성이 보호 20인 외 1명 또는 보상금 선택 (마이데일리 12/11). 보상선수 제외 대상: 군보류·당해 FA·외국인 등"
+    },
+    {
+      "date": "2026-12-18",
+      "label": "홍창기 보상선수 박민 (LG 지명)",
+      "note": "LG가 내야수 박민+보상금 10.4억 선택 (일간스포츠, 공식발표)"
     }
   ]
 }
