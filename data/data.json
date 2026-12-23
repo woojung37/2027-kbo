@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-23",
   "teams": {
     "kt": {
       "season2026": "2026 정규시즌 1위 (90승 5무 49패) · 한국시리즈 삼성에 1승 4패 준우승",
@@ -183,13 +183,62 @@
           "source": "일간스포츠",
           "url": "https://isplus.com/article/view/isp202612140032",
           "impact": 2
+        },
+        {
+          "cat": "trade",
+          "dir": "out",
+          "name": "배정대",
+          "pos": "외야수",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1). KT와 FA 계약 후 두산으로 이동(김기연·천현재 영입)",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "trade",
+          "dir": "in",
+          "name": "김기연",
+          "pos": "포수",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1), 배정대 대가로 영입(천현재와 2대1)",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 1,
+          "status": "확정"
+        },
+        {
+          "cat": "trade",
+          "dir": "in",
+          "name": "천현재",
+          "pos": "외야수",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1), 배정대 대가로 영입(김기연과 2대1)",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 1,
+          "status": "확정"
+        },
+        {
+          "cat": "foreign",
+          "dir": "in",
+          "name": "마이클 로렌젠",
+          "pos": "투수(우)",
+          "detail": "신규 영입 공식 발표(12/22), 총액 100만 달러(계약금 20·연봉 80). 34세 전 MLB, 통산 57승 노히터, 2023 올스타. 2027시즌 중 MLB 구단이 이적료를 내면 이적 가능한 조항 포함",
+          "date": "2026-12-22",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122209554056847",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "roster": {
         "foreign": [
           "샘 힐리어드 (외야·타자) · 타점왕",
           "데이비스 대니엘 (투수) · 7월 사우어 대체",
-          "루이스 소프 (아시아쿼터 좌완투수) · 신규 20만 달러"
+          "루이스 소프 (아시아쿼터 좌완투수) · 신규 20만 달러",
+          "마이클 로렌젠 (투수) · 신규 100만 달러"
         ],
         "fa": [
           "김민수",
@@ -207,18 +256,8 @@
           "스기모토 결별 확인(11/16), 아시아쿼터 후보 소프는 미계약"
         ]
       },
-      "rumors": [
-        {
-          "cat": "fa",
-          "dir": "in",
-          "name": "박동원 (포수, LG FA)",
-          "text": "KT행 설이 있었으나 KT 관계자가 '현 시점 외부 FA 검토 안 함, 내부 FA 집중'이라 부인 (11/16 발언)",
-          "date": "2026-11-18",
-          "source": "엑스포츠뉴스 김근한",
-          "url": "https://www.xportsnews.com/article/2220498"
-        }
-      ],
-      "updatedAt": "2026-12-14",
+      "rumors": [],
+      "updatedAt": "2026-12-23",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (재경일보 10/12)",
@@ -1790,6 +1829,18 @@
           "url": "https://isplus.com/article/view/isp202612180057",
           "impact": 1,
           "status": "확정"
+        },
+        {
+          "cat": "coach",
+          "dir": "in",
+          "name": "2027 코치진 확정",
+          "pos": "1군·퓨처스·잔류군",
+          "detail": "1군: 손승락 수석, 투수 이동걸·김지용, 타격 김주찬·조승범, 수비 박기남, 주루 고영민, 외야 김연훈, 배터리 백용환. 소요기 에이신은 필드 코디네이터로 확정(일본 국대 수비코치 출신). 퓨처스: 진갑용 감독, 타카하시 켄·박정배 투수, 김남형 타격(신규), 송원국 수비(신규), 정범모 배터리. 잔류군 이희근(신규) 등. 공식 발표 12/22",
+          "date": "2026-12-22",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122215260453789",
+          "impact": 2,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -1812,15 +1863,6 @@
       },
       "rumors": [
         {
-          "cat": "coach",
-          "dir": "in",
-          "name": "백용환 코치",
-          "text": "롯데를 떠나 KIA로 돌아온다는 정리 기사가 있지만 언론사 원문을 못 찾았어요.",
-          "date": "2026-11",
-          "source": "viewus 정리",
-          "url": "https://feed.viewus.co.kr/ai/article/362519/"
-        },
-        {
           "cat": "fa",
           "dir": "out",
           "name": "김호령 (중견수, C등급)",
@@ -1830,7 +1872,7 @@
           "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1020497"
         }
       ],
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-23",
       "outlook": {},
       "depth": {
         "basis": "2026 PO 2차전 선발 라인업 기준 (마이데일리 10/27)",
@@ -2630,6 +2672,18 @@
           "url": "https://isplus.com/article/view/isp202612180057",
           "impact": 1,
           "status": "확정"
+        },
+        {
+          "cat": "fa",
+          "dir": "out",
+          "name": "박동원",
+          "pos": "포수",
+          "detail": "FA 협상 끝에 12/21 두산과 4년 최대 50억 계약. 홍창기에 이어 주전급 FA 2명 이탈",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122115130813834",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -2649,18 +2703,8 @@
           "백업 포수 이주헌 76경기 출전, 신인 포수 김동주(3R) 주목"
         ]
       },
-      "rumors": [
-        {
-          "cat": "fa",
-          "dir": "stay",
-          "name": "박동원 (포수, LG FA)",
-          "text": "홍창기는 12/10 KIA행 확정(items 참고). 박동원은 LG 면담 후 계약 발표 없음, 협상 중",
-          "date": "2026-12-10",
-          "source": "OSEN",
-          "url": "https://osen.co.kr/article/G1112920131"
-        }
-      ],
-      "updatedAt": "2026-12-21",
+      "rumors": [],
+      "updatedAt": "2026-12-23",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -3445,6 +3489,54 @@
           "url": "https://www.mydaily.co.kr/page/view/2026121814181841915",
           "impact": 3,
           "status": "확정"
+        },
+        {
+          "cat": "fa",
+          "dir": "in",
+          "name": "박동원",
+          "pos": "포수",
+          "detail": "FA(전 LG) 4년 최대 50억(계약금 26·연봉 12·인센 12) 공식 발표(12/21). 양의지와 포수진 구성. 2026 LG 포수 915⅔이닝 .225",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122115130813834",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "trade",
+          "dir": "in",
+          "name": "배정대",
+          "pos": "외야수(우익수)",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1). KT FA 계약(3년 최대 14억)을 두산이 승계. 31세",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 3,
+          "status": "확정"
+        },
+        {
+          "cat": "trade",
+          "dir": "out",
+          "name": "김기연",
+          "pos": "포수",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1), 천현재와 함께 KT로. 29세 우투우타",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 1,
+          "status": "확정"
+        },
+        {
+          "cat": "trade",
+          "dir": "out",
+          "name": "천현재",
+          "pos": "외야수",
+          "detail": "12/21 두산-KT 사인앤트레이드 공식 발표(2대1), 김기연과 함께 KT로. 27세 좌타",
+          "date": "2026-12-21",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+          "impact": 1,
+          "status": "확정"
         }
       ],
       "roster": {
@@ -3490,7 +3582,7 @@
           "url": "https://www.mydaily.co.kr/page/view/2026121710501965335"
         }
       ],
-      "updatedAt": "2026-12-21",
+      "updatedAt": "2026-12-23",
       "outlook": {},
       "depth": {
         "basis": "2026 와일드카드 1차전 선발 라인업 기준 (머니투데이 WC1 라인업(10/14))",
@@ -7056,6 +7148,18 @@
           "source": "마이데일리",
           "url": "https://www.mydaily.co.kr/page/view/2026121117282412467",
           "impact": 1
+        },
+        {
+          "cat": "foreign",
+          "dir": "out",
+          "name": "요나단 페라자",
+          "pos": "외야수",
+          "detail": "12/23 본인 SNS로 한화 작별 인사(구단 공식 발표는 못 찾음), 휴스턴 마이너 계약 보도. 2026 132경기 .289 20홈런 OPS .901. 후임 외국인 타자는 미정(구단 발표 없음)",
+          "date": "2026-12-23",
+          "source": "마이데일리",
+          "url": "https://www.mydaily.co.kr/page/view/2026122308235392126",
+          "impact": 3,
+          "status": "확정"
         }
       ],
       "rumors": [
@@ -7069,15 +7173,6 @@
           "url": "https://foxcg.com/hanwha-eagles-2027-season-news"
         },
         {
-          "cat": "foreign",
-          "dir": "stay",
-          "name": "요나단 페라자 (외야·타자)",
-          "text": "한화 관계자: 2027 보류선수명단(11/25)에 포함, 재계약 계속 검토 중이며 '고민을 조금 더 해보겠다'. 확정 아님. 2026 132경기 .289 20홈런",
-          "date": "2026-11-26",
-          "source": "엑스포츠뉴스",
-          "url": "https://www.xportsnews.com/article/2222956"
-        },
-        {
           "cat": "fa",
           "dir": "stay",
           "name": "최재훈 (포수, 내부 FA)",
@@ -7089,7 +7184,7 @@
       ],
       "roster": {
         "foreign": [
-          "요나단 페라자 (외야·타자)",
+          "요나단 페라자 (외야·타자) · 12/23 작별(휴스턴행)",
           "왕옌청 (아시아쿼터 투수) · 재계약 확정",
           "트로이 왓슨 (투수) · 2027 신규 계약",
           "제시 숄튼스 (투수) · 2027 신규 계약 $87.5만"
@@ -7105,7 +7200,7 @@
           "와이스 복귀 추진했으나 미국 잔류(샌디에이고행) 보도 (SPOTV 11/22)"
         ]
       },
-      "updatedAt": "2026-12-11",
+      "updatedAt": "2026-12-23",
       "outlook": {},
       "depth": {
         "basis": "2026 정규시즌 최종전 선발 라인업 기준 (SPOTV 10/10)",
@@ -8576,9 +8671,11 @@
         "team": "kt",
         "pos": "",
         "grade": "A",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616"
+        "status": "이적",
+        "source": "마이데일리",
+        "url": "https://www.mydaily.co.kr/page/view/2026122111242022871",
+        "newTeam": "두산",
+        "contract": "3년 최대 14억(계약금 3·연봉 6·인센 5), KT FA 계약 후 사인앤트레이드"
       },
       {
         "name": "원태인",
@@ -8654,10 +8751,12 @@
         "team": "lg",
         "pos": "포수",
         "grade": "B",
-        "status": "FA 승인",
-        "source": "KBO 승인 공시(이투데이 11/16)",
-        "url": "https://www.etoday.co.kr/news/view/2648616",
-        "kind": "재자격 · 4년 65억 종료"
+        "status": "이적",
+        "source": "마이데일리",
+        "url": "https://www.mydaily.co.kr/page/view/2026122115130813834",
+        "kind": "재자격 · 4년 65억 종료",
+        "newTeam": "두산",
+        "contract": "4년 최대 50억(계약금 26·연봉 12·인센 12)"
       },
       {
         "name": "홍창기",
